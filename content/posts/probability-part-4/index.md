@@ -25,12 +25,12 @@ $\gdef\iidsim{\overset{\mathrm{iid}}{\sim}}$
 
 ## Intro
 
-In [Part I]({{< ref "posts/probability-part-1" >}}), and [Part II]({{< ref "posts/probability-part-2" >}}), we built up from the basics to **random variables** and **Monte Carlo integration**. In this post we will expand on **Monte Carlo integration** with sampling using the **inversion method**, **importance sampling**, and **importance resampling**.
+In [Part I]({{< ref "posts/probability-part-1" >}}), [Part II]({{< ref "posts/probability-part-2" >}}), and [Part III]({{< ref "posts/probability-part-3" >}}), we built up from the basics to **random variables**, **Monte Carlo integration**, and **joint random variables**. In this post we will expand on **Monte Carlo integration** with sampling using the **inversion method**, **importance sampling**, and **importance resampling**.
 
 ## Inversion Method Sampling
 
 
-Recall that **Monte Carlo integration** tells us that we can estimate an integral but averaging 
+Recall that **Monte Carlo integration** tells us that we can estimate an integral by averaging 
 **random variables** divided by their probability distributions.
 
 {{<katex>}}
@@ -43,7 +43,7 @@ $$
 $$
 {{</katex>}}
 
-However, these random samples must still be drawn from said distribution? How do we draw from $p$? One important method is the **inversion method**, which maps uniform samples from $[0,1)$ to the given probability distribution by inverting the CDF.
+However, these random samples must still be drawn from said distribution. How do we draw from $p$? One important method is the **inversion method**, which maps uniform samples from $[0,1)$ to the given probability distribution by inverting the CDF.
 
 There's a couple things I want to elaborate on related to https://pbr-book.org/4ed/Monte_Carlo_Integration/Sampling_Using_the_Inversion_Method.
 
@@ -54,7 +54,7 @@ $$
 
 ![](lerp_a_b.png)
 
-Here, $f(x)$ is an unnormalized density that defines the shape of the distribution we want to sample from, _not_ the integral we are trying to esatimate using Monte Carlo.
+Here, $f(x)$ is an unnormalized density that defines the shape of the distribution we want to sample from, _not_ the integral we are trying to estimate using Monte Carlo.
 
 - The x-axis here is the sample value $x$.
 - The y-axis here is the unnormalized density $f(x)$ of the sample. We want to normalize it to get a **PDF** $p(x)$.
@@ -198,7 +198,7 @@ $$
 
 ## Importance Resampling (IR)
 
-**Importance Resampling** (IR), also known as **Sampling Importance Resampling** (SIR), is a method that can generate samples from a difficult distribution $p$. It does so by first sampling from an easier distribution $q$, then resampling those with probabilities proportial to their importance weights.
+**Importance Resampling** (IR), also known as **Sampling Importance Resampling** (SIR), is a method that can generate samples from a difficult distribution $p$. It does so by first sampling from an easier distribution $q$, then resampling those with probabilities proportional to their importance weights.
 
 {{<br>}}
 ![](IR_p_and_q.png)
@@ -233,7 +233,7 @@ $$
 
 To make these probabilities sum to $1$, we must normalize the *importance weights*. The result, $\tilde{w}(X^i)$, is the *normalized importance weight*.
 $$
-\Pr( \widetilde{X} = X^i ) = \frac{ w(X^i)}{\sum_{j=1}^N w(X^j) } = \tilde{w}(X^i)
+\Pr( \widetilde{X} = X^i ) = \frac{ w(X^i)}{\sum_{j=1}^M w(X^j) } = \tilde{w}(X^i)
 $$
 
 The probability that a single resampled sample $\widetilde{X}$ falls into the interval $A=[a,b]$ is:
@@ -241,13 +241,13 @@ The probability that a single resampled sample $\widetilde{X}$ falls into the in
 {{<katex>}}
 $$
 \begin{aligned}
-\Pr( \widetilde{X} \in A ) &= \sum_{i=1}^N \Pr( \widetilde{X} = X^i ) \,  1_{\lbrace X^i \in A \rbrace }
-\\[1.5em] &= \sum_{i=1}^N \widetilde{w}(X^i) \,  1_{\lbrace X^i \in A \rbrace }
-\\[1.5em] &= \sum_{i=1}^N \left(  \frac{w(X^i)}{\sum_{j=1}^N w( X^j)} \right) \,  1_{\lbrace X^i \in A \rbrace }
-\\[1.5em] &= \frac{ \sum_{i=1}^N w(X^i) \,  1_{\lbrace X^i \in A \rbrace } }
-                  { \sum_{j=1}^N w(X^j)}
-\\[1.5em] &= \frac{ \frac{1}{N} \sum_{i=1}^N w(X^i) \,  1_{\lbrace X^i \in A \rbrace } }
-                  { \frac{1}{N} \sum_{j=1}^N w( X^j) }
+\Pr( \widetilde{X} \in A ) &= \sum_{i=1}^M \Pr( \widetilde{X} = X^i ) \,  1_{\lbrace X^i \in A \rbrace }
+\\[1.5em] &= \sum_{i=1}^M \widetilde{w}(X^i) \,  1_{\lbrace X^i \in A \rbrace }
+\\[1.5em] &= \sum_{i=1}^M \left(  \frac{w(X^i)}{\sum_{j=1}^M w( X^j)} \right) \,  1_{\lbrace X^i \in A \rbrace }
+\\[1.5em] &= \frac{ \sum_{i=1}^M w(X^i) \,  1_{\lbrace X^i \in A \rbrace } }
+                  { \sum_{j=1}^M w(X^j)}
+\\[1.5em] &= \frac{ \frac{1}{M} \sum_{i=1}^M w(X^i) \,  1_{\lbrace X^i \in A \rbrace } }
+                  { \frac{1}{M} \sum_{j=1}^M w( X^j) }
 \end{aligned}
 $$
 {{</katex>}}
@@ -270,15 +270,15 @@ Due to the **Law of Large Numbers**,
 {{<katex>}}
 $$
 \begin{aligned}
-\Pr( \widetilde{X} \in A ) &= \frac{ \frac{1}{N} \sum_{i=1}^N w(X^i) \,  1_{\lbrace X^i \in A \rbrace } }
-                                       { \frac{1}{N} \sum_{j=1}^N w( X^j) }
-\\[2em] &\xrightarrow[N \to \infty]{} \frac{ \mathbb{E}_q \left[w(X) \,  1_{\lbrace X \in A \rbrace }\right] }
+\Pr( \widetilde{X} \in A ) &= \frac{ \frac{1}{M} \sum_{i=1}^M w(X^i) \,  1_{\lbrace X^i \in A \rbrace } }
+                                       { \frac{1}{M} \sum_{j=1}^M w( X^j) }
+\\[2em] &\xrightarrow[M \to \infty]{} \frac{ \mathbb{E}_q \left[w(X) \,  1_{\lbrace X \in A \rbrace }\right] }
                                            { \mathbb{E}_q \left[w(X) \right] }.
 \end{aligned}
 $$
 {{</katex>}}
 
-As $N \to \infty$, the denominator converges to $1$
+As $M \to \infty$, the denominator converges to $1$
 
 {{<katex>}}
 $$
@@ -291,15 +291,15 @@ $$
 $$
 {{</katex>}}
 
-Leaving just the numerator as $N \to \infty$, which converges to $\int_A p(x) \dx$.
+Leaving just the numerator as $M \to \infty$, which converges to $\int_A p(x) \dx$.
 
 {{<katex>}}
 $$
 \begin{aligned}
 \Pr( \widetilde{X} \in A )
 
-&=  \frac{1}{N} \sum_{i=1}^N w(X^i) \,  1_{\lbrace X^i \in A \rbrace }
-\\ & \xrightarrow[N \to \infty]{} \mathbb{E}_q \left[w(X) \,  1_{\lbrace X \in A \rbrace }\right]
+&=  \frac{1}{M} \sum_{i=1}^M w(X^i) \,  1_{\lbrace X^i \in A \rbrace }
+\\ & \xrightarrow[M \to \infty]{} \mathbb{E}_q \left[w(X) \,  1_{\lbrace X \in A \rbrace }\right]
 \\ &= \mathbb{E}_q \left[ \frac{p(X)}{q(X)} \,  1_{\lbrace X \in A \rbrace }\right] 
 \\ &= \int \frac{p(x)}{q(x)} \,  1_{\lbrace x \in A \rbrace } \, q(x) \dx
 \\ &= \int p(x) \,  1_{\lbrace x \in A \rbrace } \dx
@@ -308,7 +308,7 @@ $$
 $$
 {{</katex>}}
 
-Thus, for sufficiently large $N$,
+Thus, for sufficiently large $M$,
 $$
 \widetilde{X} \mathrel{\dot\sim} p
 $$
@@ -329,7 +329,7 @@ Although $\widetilde{X}$ is approximately distributed according to $p$, its exac
 
 ### IR Example
 
-![](ir_ex.png)
+![](IR_ex.png)
 
 Say we want to generate samples approximately distributed according to target distribution $p$ on the interval $A=[0,5]$, with density
 
@@ -404,11 +404,11 @@ $$
 $$
 {{</katex>}}
 
-We put this in the function `Sample_from_q` and use it to draw our proposal samples $\lbrace X^1, \dots, X^N \rbrace$.
+We put this in the function `Sample_from_q` and use it to draw our proposal samples $\lbrace X^1, \dots, X^M \rbrace$.
 Next, we draw $\widetilde{X}$ by selecting $X^i$ with probability
 
 $$
-\Pr( \widetilde{X} = X^i ) = \frac{w(X^i)}{\sum_{j=1}^N w(X^j)}
+\Pr( \widetilde{X} = X^i ) = \frac{w(X^i)}{\sum_{j=1}^M w(X^j)}
 $$
 
 This can be done by passing the $\dfrac{p_0(x)}{q_0(x)}$ as the weights to `std::discrete_distribution` instead of $\dfrac{p(x)}{q(x)}$, as the common factor $\dfrac{Z_q}{Z_p}$ cancels out during normalization.
@@ -489,7 +489,7 @@ I \approx \hat{I}_{MC} = \frac{1}{N}\sum_{i=1}^N \frac{ f( X^i ) }{p(X^i)}
 $$
 {{</katex>}}
 
-The **Resampled Importance Sampling** Monte Carlo estimator uses **SIR** to generate samples $\widetilde{X}$, and a a weighting function $w^*$ to correct for the fact that the samples are only approximately distributed according to $p$, and that $p$ is unnormalized
+The **Resampled Importance Sampling** Monte Carlo estimator uses **SIR** to generate samples $\widetilde{X}$, and a weighting function $w^*$ to correct for the fact that the samples are only approximately distributed according to $p$, and that $p$ is unnormalized
 
 {{<katex>}}
 $$
@@ -518,7 +518,7 @@ $$
 \frac{1}{N}\sum_{i=1}^N
 \left( \frac { f( \widetilde{X}^i ) } { p( \widetilde{X}^i ) } \right)
 \cdot
-\frac{1}{M}\sum_{i=1}^M \frac{p(X^i)}{q(X^i)}
+\frac{1}{M}\sum_{j=1}^M \frac{p(X^j)}{q(X^j)}
 $$
 {{</katex>}}
 

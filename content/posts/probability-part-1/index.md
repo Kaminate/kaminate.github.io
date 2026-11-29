@@ -403,7 +403,7 @@ Let's take another look at the two-coin flip example. The random variable $X$ co
 
 {{<br>}}
 
-Here, we are interested in the probability that we get _at most_ one head. In other words, we are interested in the probability that this measurement belongs to the set $B = \lbrace 0, 1 \rbrace \subseteq T$. The **probability distribution** $\mathbb{P}_X$ assigns to this set the probability $\mathbb{P}_X$.
+Here, we are interested in the probability that we get _at most_ one head. In other words, we are interested in the probability that this measurement belongs to the set $B = \lbrace 0, 1 \rbrace \subseteq T$. The **probability distribution** $\mathbb{P}_X$ assigns to this set the probability $\mathbb{P}_X(B)$.
 
 {{<br>}}
 
@@ -413,7 +413,7 @@ $$
 S = \big \lbrace (0,0), (0,1), (1,0), (1,1) \big \rbrace
 $$
 
-The **outcomes** with at most one head form the the **event** $A \subseteq S$, which is the preimage of $B$ under $X$.
+The **outcomes** with at most one head form the **event** $A \subseteq S$, which is the preimage of $B$ under $X$.
 
 $$
 A =   X  ^ {-1} ( B )  =  X  ^ {-1} \big( \lbrace 0, 1 \rbrace \big)  = \big\lbrace (0,0), (1,0), (0,1) \big\rbrace 
@@ -562,7 +562,7 @@ From $f_X$, you can see that the dart is more likely to land in an outer ring th
 
 ## Coming up next
 
-Now have the basic concepts leading up to **random variables**. Next in [Part II]({{< ref "posts/probability-part-2" >}}), we will build up to **Monte Carlo integration**.
+Now we have the basic concepts leading up to **random variables**. Next in [Part II]({{< ref "posts/probability-part-2" >}}), we will build up to **Monte Carlo integration**.
 
 ---
 

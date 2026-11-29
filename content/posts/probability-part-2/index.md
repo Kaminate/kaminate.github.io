@@ -66,7 +66,7 @@ The integral is taken over all possible values $x$ of $X$. Here, $p(x)$ is the *
 
 ---
 
-Note: The **expected value** of a contant $c\in\mathbb{R}$ is the constant itself. \
+Note: The **expected value** of a constant $c\in\mathbb{R}$ is the constant itself. \
 The constant $c$ can be thought of as a discrete **random variable** that takes the value $c$ with probability $1$.
 $$
 \mathbb{E}[c]=c
@@ -138,11 +138,11 @@ $$
 $$
 {{</katex>}}
 
-Although we can't actually roll the value $3.5$, it represent the average value we would approach over many indepedent rolls.
+Although we can't actually roll the value $3.5$, it represents the average value we would approach over many independent rolls.
 
 ### Example: Weighted Die
 
-Now let's say we're gambling for money, and higher rolls win.  To give give ourselves a little bit of a unfair advantage, we bring out a weighted die where the probability of rolling a $6$ is twice as likely as rolling any of the other numbers.
+Now let's say we're gambling for money, and higher rolls win.  To give ourselves a little bit of an unfair advantage, we bring out a weighted die where the probability of rolling a $6$ is twice as likely as rolling any of the other numbers.
 
 {{<katex>}}
 $$
@@ -252,8 +252,6 @@ $$
 $$
 {{</katex>}}
 
-
-## Variance
 
 ## Variance
 
