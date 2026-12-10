@@ -50,7 +50,7 @@ $$
 
 The distribution of $(X,Y)$ is called the **joint distribution**, and is given by
 $$
-P_{XY}( C ) = \mathbb{P}\left[ (X,Y) \in C \right], \quad  C \subseteq T_X \times T_Y
+\mathbb{P}_{XY}( C ) = \mathbb{P}\left[ (X,Y) \in C \right], \quad  C \subseteq T_X \times T_Y
 $$
 
 The distributions of $X$ and $Y$ are called **marginal distributions**, and are given by
@@ -58,11 +58,11 @@ The distributions of $X$ and $Y$ are called **marginal distributions**, and are 
 {{<katex>}}
 $$
 \begin{aligned}
-P_X( A ) &= \mathbb{P}\left[ X \in A \right]
+\mathbb{P}_X( A ) &= \mathbb{P}\left[ X \in A \right]
 \\  &= \mathbb{P}\left[ (X,Y) \in A \times T_Y \right], \quad A \subseteq T_X
 \\[1em]
 
-P_Y( B ) &= \mathbb{P}\left[ Y \in B \right]
+\mathbb{P}_Y( B ) &= \mathbb{P}\left[ Y \in B \right]
 \\  &= \mathbb{P}\left[ (X,Y) \in T_X \times B \right], \quad B \subseteq T_Y
 \end{aligned}
 $$
