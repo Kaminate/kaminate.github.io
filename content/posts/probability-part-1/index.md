@@ -28,29 +28,28 @@ Computer graphics often involves estimating complicated lighting integrals using
 
 {{<br>}}
 
-| Term                                    | Notation                        |
-| ---                                     | :---:                           |
-| Outcome                                 | $s$                             |
-| Set of Outcomes                         | $S$                             |
-| Event                                   | $A$                             |
-| Event Space                             | $\mathcal{S}$                   |
-| Probability Measure                     | $\mathbb{P}$                    |
-| Sample Space                            | $(S, \mathcal{S})$              |
-| Probability Space                       | $(S, \mathcal{S}, \mathbb{P})$  |
-| Random Variable                         | $X$                             |
-| Probability Distribution of $X$         | $\mathbb{P}_X$                  |
-| Probability Mass Function (PMF)         | $p_X$                           |
-| Cumulative Distribution Function (CDF)  | $F_X$                           |
-| Probability Density Function (PDF)      | $f_X$                           |
+| Term                                                                        | Notation                       |
+| ---                                                                         | :---:                          |
+| [Outcome](#outcome)                                                         | $s$                            |
+| [Set of Outcomes](#set-of-outcomes)                                         | $S$                            |
+| [Event](#event)                                                             | $A$                            |
+| [Event Space](#event-space)                                                 | $\mathcal{S}$                  |
+| [Probability Measure](#probability-measure)                                 | $\mathbb{P}$                   |
+| [Sample Space](#sample-space)                                               | $(S, \mathcal{S})$             |
+| [Probability Space](#probability-space)                                     | $(S, \mathcal{S}, \mathbb{P})$ |
+| [Random Variable](#random-variable)                                         | $X$                            |
+| [Probability Distribution](#probability-distribution) of $X$                | $\mathbb{P}_X$                 |
+| [Probability Mass Function](#probability-mass-function) (PMF)               | $p_X$                          |
+| [Cumulative Distribution Function](#cumulative-distribution-function) (CDF) | $F_X$                          |
+| [Probability Density Function](#probability-density-function) (PDF)         | $f_X$                          |
 
-## Example: Rolling a die
+## Probability Space
 
-Let's roll a fair six-sided die.
+A **probability space** $(S, \mathcal{S}, \mathbb{P})$ is a triple that models a random experiment. Let's build it up from the pieces below.
 
 ### Outcome
 
-An **outcome** $s$ represents the result of an experiment.
-
+An **outcome** $s$ represents the result of an experiment. For example, let's roll a fair six-sided die.
 - Before rolling, it could be one of many possible results
 - After rolling, we observe the realized outcome, ie $s=5$.
 
@@ -168,7 +167,7 @@ The **sample space** $(S, \mathcal{S})$ of an experiment is the **set of outcome
 
 Under other conventions, the term **sample space** is used to refer to just the **set of outcomes** $S$. However, here we will continue to distinguish the **set of outcomes** $S$ from the **sample space** $(S, \mathcal{S})$.
 
-### Probability Space
+### Putting it together
 
 The **probability space** $(S, \mathcal{S}, \mathbb{P})$ is the triple consisting of the **set of outcomes** $S$, the **event space** $\mathcal{S}$, and the **probability measure** $\mathbb{P}$.
 
