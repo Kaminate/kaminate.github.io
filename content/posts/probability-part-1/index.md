@@ -276,7 +276,7 @@ Although **random variables** are functions, probability notation often leaves t
 
 {{<br>}}
 
-For a measurable set of values $B \subseteq T$, the corresponding _preimage_ **event** $X^{-1}(B)$ in $S$ is written:
+For a measurable set of values $B \subseteq T$, the corresponding _preimage_ **event** $X^{-1}(B)$ in $\mathcal{S}$ is written:
 
 $$
 \lbrace X \in B \rbrace = X^{-1}(B) = \lbrace s \in S: X(s) \in B \rbrace
@@ -369,32 +369,27 @@ Note that $X(1,1) = 2$ is shorthand for $X\big((1,1)\big)=2$.
 
 ### Probability Distribution
 
-Recall that a **random variable** $X:S \to T$ maps **outcomes** $s \in S$ to measurements $X(s) \in T$. \
+> **Recall**: A **random variable** $X:S \to T$ maps **outcomes** $s \in S$ to measurements $X(s) \in T$.
+
 The **probability distribution** $\mathbb{P}_X$ of $X$ assigns each measurable set of values $B \subseteq T$ a probability $\mathbb{P}_X(B)$ describing how likely $X$ is to fall within $B$.
 
 {{<br>}}
 
-The **probability distribution** $\mathbb{P}_X$ is in itself a **probability measure**. The difference is:
+> **Recall**: For a measurable set of values $B \subseteq T$, the _preimage_ **event** of $B$ under $X$ is
+> $$\lbrace X \in B \rbrace = X^{-1}(B) = \lbrace s \in S: X(s) \in B \rbrace \in \mathcal{S}.$$
 
-- **probability measure** $\mathbb{P}$ assigns probabilities to events in $S$,
-- **probability distribution** $\mathbb{P}_X$ assigns probabilities to measurable sets of values in $T$
-
+Since $X^{-1}(B)$ is an **event**, the **probability measure** $\mathbb{P}$ assigns it a probability, which is exactly $\mathbb{P}_X(B)$:
 
 $$
 \mathbb{P}_X( B ) = \mathbb{P}( X \in B ) = \mathbb{P}( X  ^ {-1} ( B ) )
-$$ 
-
----
-
-Recall from earlier, for a measurable set of values $B \subseteq T$, the corresponding _preimage_ **event** $X^{-1}(B)$ in $S$ is written:
-
-$$
-\lbrace X \in B \rbrace = X^{-1}(B) = \lbrace s \in S: X(s) \in B \rbrace
 $$
 
----
+{{<br>}}
 
-The _preimage_ of $B$ under $X$, written as $X  ^ {-1} ( B )$, is an **event** to which $\mathbb{P}$ can assign a probability.
+The **probability distribution** $\mathbb{P}_X$ is in itself a **probability measure** on $T$. The difference is:
+
+- **probability measure** $\mathbb{P}$ assigns probabilities to events in $\mathcal{S}$,
+- **probability distribution** $\mathbb{P}_X$ assigns probabilities to measurable sets of values in $T$
 
 #### Probability Distribution Example
 

@@ -29,9 +29,9 @@ Last time, in [Part I]({{< ref "posts/probability-part-1" >}}), and [Part II]({{
 ## Joint Random Variable
 
 A random experiment is modeled by a probability space $(S, \mathcal{S}, \mathbb{P})$. Recall:
-- $S$ - Set of outcomes
-- $\mathcal{S}$ - Collection of events
-- $\mathbb{P}$ - Probability measure on $(S, \mathcal{S})$
+- $S$ - [Set of outcomes]({{< ref "posts/probability-part-1/#set-of-outcomes" >}})
+- $\mathcal{S}$ - [Event space]({{< ref "posts/probability-part-1/#event-space" >}})
+- $\mathbb{P}$ - [Probability measure]({{< ref "posts/probability-part-1/#probability-measure" >}}) $\mathbb{P} : \mathcal{S} \to [0,1]$, which assigns probabilities to events
 
 Suppose we have two random variables
 
@@ -48,9 +48,25 @@ $$
 \left( X(s), Y(s) \right) \in T_X \times T_Y
 $$
 
+{{<br>}}
+
+---
+
+> **Recall**:
+>
+> For a random variable $X:S \to T_X$ and a measurable set of values $A \subseteq T_X$, the _preimage_ **event** of $A$ under $X$ is
+> $$\lbrace X \in A \rbrace = X^{-1}(A) = \lbrace s \in S : X(s) \in A \rbrace \in \mathcal{S}.$$
+>
+> {{<br>}}
+>
+> The [probability distribution]({{< ref "posts/probability-part-1/#probability-distribution" >}}) $\mathbb{P}_X$ of $X$ assigns $A$ the probability of that event
+> $$\mathbb{P}_X(A) = \mathbb{P}(X \in A) = \mathbb{P}\left(X^{-1}(A)\right).$$
+
+---
+
 The distribution of $(X,Y)$ is called the **joint distribution**, and is given by
 $$
-\mathbb{P}_{XY}( C ) = \mathbb{P}\left[ (X,Y) \in C \right], \quad  C \subseteq T_X \times T_Y
+\mathbb{P}_{XY}( C ) = \mathbb{P}\left( (X,Y) \in C \right), \quad  C \subseteq T_X \times T_Y
 $$
 
 The distributions of $X$ and $Y$ are called **marginal distributions**, and are given by
@@ -58,19 +74,17 @@ The distributions of $X$ and $Y$ are called **marginal distributions**, and are 
 {{<katex>}}
 $$
 \begin{aligned}
-\mathbb{P}_X( A ) &= \mathbb{P}\left[ X \in A \right]
-\\  &= \mathbb{P}\left[ (X,Y) \in A \times T_Y \right], \quad A \subseteq T_X
+\mathbb{P}_X( A ) &= \mathbb{P}\left( X \in A \right)
+\\  &= \mathbb{P}\left( (X,Y) \in A \times T_Y \right), \quad A \subseteq T_X
 \\[1em]
 
-\mathbb{P}_Y( B ) &= \mathbb{P}\left[ Y \in B \right]
-\\  &= \mathbb{P}\left[ (X,Y) \in T_X \times B \right], \quad B \subseteq T_Y
+\mathbb{P}_Y( B ) &= \mathbb{P}\left( Y \in B \right)
+\\  &= \mathbb{P}\left( (X,Y) \in T_X \times B \right), \quad B \subseteq T_Y
 \end{aligned}
 $$
 {{</katex>}}
 
 Let the joint distribution of $(X,Y)$ be defined by a density function $f_{XY}$, as defined below for the discrete, continuous, and mixed cases.
-
-> Recall again that $\mathbb{P}$ is the probability measure on $(S,\mathcal{S})$, which assigns probabilities to events in $\mathcal{S}$
 
 For $x \in T_X$, $y \in T_Y$, $A \subseteq T_X$, $B \subseteq T_Y$, and $C \subseteq T_X \times T_Y$:
 
