@@ -86,3 +86,5 @@
 
 
 
+
+.post-content table { overflow-y: hidden; } /* Remove weird scrollbar on tables */

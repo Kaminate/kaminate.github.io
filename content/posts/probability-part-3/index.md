@@ -24,14 +24,16 @@ $\gdef\dr{\thinspace \mathrm{d}r}$
 
 ## Intro
 
-Last time, in [Part I]({{< ref "posts/probability-part-1" >}}), and [Part II]({{< ref "posts/probability-part-2" >}}), we covered the basics of probability, leading up to **random variables** and their use in **Monte Carlo integration**. In this post, we'll explore tuples of random variables, called **joint random variables**, and their distributions.
+In [Part I]({{< ref "posts/probability-part-1" >}}), and [Part II]({{< ref "posts/probability-part-2" >}}), we covered the basics of probability, leading up to **random variables** and their use in **Monte Carlo integration**. In this post, we'll explore tuples of random variables, called **joint random variables**, and their distributions.
 
 ## Joint Random Variable
 
-A random experiment is modeled by a probability space $(S, \mathcal{S}, \mathbb{P})$. Recall:
+A random experiment is modeled by a probability space $(S, \mathcal{S}, \mathbb{P})$, where:
 - $S$ - [Set of outcomes]({{< ref "posts/probability-part-1/#set-of-outcomes" >}})
 - $\mathcal{S}$ - [Event space]({{< ref "posts/probability-part-1/#event-space" >}})
 - $\mathbb{P}$ - [Probability measure]({{< ref "posts/probability-part-1/#probability-measure" >}}) $\mathbb{P} : \mathcal{S} \to [0,1]$, which assigns probabilities to events
+
+{{<br>}}
 
 Suppose we have two random variables
 
@@ -50,6 +52,16 @@ $$
 
 {{<br>}}
 
+Throughout this post, the following denote sets of values, whose preimages are events:
+
+{{<katex>}}
+$$
+A \subseteq T_X \\[1em]
+B \subseteq T_Y \\[1em]
+C \subseteq T_X \times T_Y
+$$
+{{</katex>}}
+
 ---
 
 > **Recall**:
@@ -61,12 +73,17 @@ $$
 >
 > The [probability distribution]({{< ref "posts/probability-part-1/#probability-distribution" >}}) $\mathbb{P}_X$ of $X$ assigns $A$ the probability of that event
 > $$\mathbb{P}_X(A) = \mathbb{P}(X \in A) = \mathbb{P}\left(X^{-1}(A)\right).$$
+>
+> {{<br>}}
+>
+> As [shorthand]({{< ref "posts/probability-part-1/#notation-examples" >}}), for a single value $x \in T_X$ we write
+> $$\lbrace X = x \rbrace = \lbrace X \in \lbrace x \rbrace \rbrace.$$
 
 ---
 
 The distribution of $(X,Y)$ is called the **joint distribution**, and is given by
 $$
-\mathbb{P}_{XY}( C ) = \mathbb{P}\left( (X,Y) \in C \right), \quad  C \subseteq T_X \times T_Y
+\mathbb{P}_{XY}( C ) = \mathbb{P}\left( (X,Y) \in C \right)
 $$
 
 The distributions of $X$ and $Y$ are called **marginal distributions**, and are given by
@@ -75,18 +92,30 @@ The distributions of $X$ and $Y$ are called **marginal distributions**, and are 
 $$
 \begin{aligned}
 \mathbb{P}_X( A ) &= \mathbb{P}\left( X \in A \right)
-\\  &= \mathbb{P}\left( (X,Y) \in A \times T_Y \right), \quad A \subseteq T_X
+\\  &= \mathbb{P}\left( (X,Y) \in A \times T_Y \right)
 \\[1em]
 
 \mathbb{P}_Y( B ) &= \mathbb{P}\left( Y \in B \right)
-\\  &= \mathbb{P}\left( (X,Y) \in T_X \times B \right), \quad B \subseteq T_Y
+\\  &= \mathbb{P}\left( (X,Y) \in T_X \times B \right)
 \end{aligned}
 $$
 {{</katex>}}
 
-Let the joint distribution of $(X,Y)$ be defined by a density function $f_{XY}$, as defined below for the discrete, continuous, and mixed cases.
+A comma between events means both occur:
 
-For $x \in T_X$, $y \in T_Y$, $A \subseteq T_X$, $B \subseteq T_Y$, and $C \subseteq T_X \times T_Y$:
+{{<katex>}}
+$$
+\begin{aligned}
+\mathbb{P}(X \in A,\ Y \in B)
+&= \mathbb{P}\left(\lbrace X \in A \rbrace \cap \lbrace Y \in B \rbrace\right)
+\\ &= \mathbb{P}\left( (X,Y) \in A \times B \right)
+\end{aligned}
+$$
+{{</katex>}}
+
+Let the joint distribution of $(X,Y)$ be given by a density function $f_{XY}$, as shown below for the discrete, continuous, and mixed cases.
+
+For $x \in T_X$ and $y \in T_Y$:
 
 {{<br>}}
 
