@@ -66,7 +66,7 @@ $$
 
 > **Recall**:
 >
-> For a random variable $X:S \to T_X$ and a measurable set of values $A \subseteq T_X$, the _preimage_ **event** of $A$ under $X$ is
+> The [_preimage_ **event**]({{< ref "posts/probability-part-1/#preimage-event" >}}) of $A$ under $X$ is
 > $$\lbrace X \in A \rbrace = X^{-1}(A) = \lbrace s \in S : X(s) \in A \rbrace \in \mathcal{S}.$$
 >
 > {{<br>}}

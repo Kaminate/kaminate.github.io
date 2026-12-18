@@ -276,6 +276,8 @@ Although **random variables** are functions, probability notation often leaves t
 
 {{<br>}}
 
+### Preimage Event
+
 For a measurable set of values $B \subseteq T$, the corresponding _preimage_ **event** $X^{-1}(B)$ in $\mathcal{S}$ is written:
 
 $$
