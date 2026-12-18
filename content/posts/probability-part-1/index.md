@@ -371,14 +371,19 @@ Note that $X(1,1) = 2$ is shorthand for $X\big((1,1)\big)=2$.
 
 ### Probability Distribution
 
-> **Recall**: A **random variable** $X:S \to T$ maps **outcomes** $s \in S$ to measurements $X(s) \in T$.
+
+> **Recall**:
+>
+> ---
+>
+> A [**random variable**](#random-variable) $X:S \to T$ maps **outcomes** $s \in S$ to measurements $X(s) \in T$.
+>
+> For a measurable set of values $B \subseteq T$, the [_preimage_ **event**](#preimage-event) of $B$ under $X$ is
+> $$\lbrace X \in B \rbrace = X^{-1}(B) = \lbrace s \in S: X(s) \in B \rbrace \in \mathcal{S}.$$
+>
+> ---
 
 The **probability distribution** $\mathbb{P}_X$ of $X$ assigns each measurable set of values $B \subseteq T$ a probability $\mathbb{P}_X(B)$ describing how likely $X$ is to fall within $B$.
-
-{{<br>}}
-
-> **Recall**: For a measurable set of values $B \subseteq T$, the _preimage_ **event** of $B$ under $X$ is
-> $$\lbrace X \in B \rbrace = X^{-1}(B) = \lbrace s \in S: X(s) \in B \rbrace \in \mathcal{S}.$$
 
 Since $X^{-1}(B)$ is an **event**, the **probability measure** $\mathbb{P}$ assigns it a probability, which is exactly $\mathbb{P}_X(B)$:
 
@@ -497,7 +502,7 @@ $$
 X(S) = [0,R]
 $$
 
-Let's start with the **cumulative distribution function** $F_X$. Recall that the **cumulative distribution function** gives the probability that a **random variable** $X$ is at or below a given value. Here $F_X$ will give the probability that the dart is less than or equal to a distance $r$ from the center.
+Let's start with the **cumulative distribution function** $F_X$. The **cumulative distribution function** gives the probability that a **random variable** $X$ is at or below a given value. Here $F_X$ will give the probability that the dart is less than or equal to a distance $r$ from the center.
 $$
 F_X(r) = \mathbb{P}( X \le r ) = \frac{\text{area of inner circle}}{\text{area of outer circle}} = \frac{\pi r^2}{\pi R^2} = 
  \frac{ r^2}{ R^2}, 0 \le r \le R

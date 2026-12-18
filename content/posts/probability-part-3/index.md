@@ -62,9 +62,9 @@ C \subseteq T_X \times T_Y
 $$
 {{</katex>}}
 
----
-
 > **Recall**:
+>
+> ---
 >
 > The [_preimage_ **event**]({{< ref "posts/probability-part-1/#preimage-event" >}}) of $A$ under $X$ is
 > $$\lbrace X \in A \rbrace = X^{-1}(A) = \lbrace s \in S : X(s) \in A \rbrace \in \mathcal{S}.$$
@@ -78,8 +78,8 @@ $$
 >
 > As [shorthand]({{< ref "posts/probability-part-1/#notation-examples" >}}), for a single value $x \in T_X$ we write
 > $$\lbrace X = x \rbrace = \lbrace X \in \lbrace x \rbrace \rbrace.$$
-
----
+>
+> ---
 
 The distribution of $(X,Y)$ is called the **joint distribution**, and is given by
 $$
