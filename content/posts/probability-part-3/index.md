@@ -164,6 +164,9 @@ Since this holds for every $A$, the outside $\sum$ or $\int$ can be dropped. Doi
 | $X$ is discrete   | {{<katex>}} $\displaystyle f_Y(y) = \sum_{x \in T_X} f_{XY}(x,y)$ {{</katex>}} |
 | $Y$ is continuous | {{<katex>}} $\displaystyle f_X(x) = \int_{T_Y} f_{XY}(x,y) \dy$   {{</katex>}} |
 | $X$ is continuous | {{<katex>}} $\displaystyle f_Y(y) =\int_{T_X} f_{XY}(x,y) \dx$    {{</katex>}} |
+
+{{<br>}}
+
  
 ## Independence
 
@@ -191,34 +194,34 @@ We say that $\mathbf{X}$ is a sequence of $n$ **independent, identically distrib
 
 Okay, going back to the joint random variable $(X,Y)$ again.
 
-Suppose we observe $X=x$.
+Suppose we observe $X=x_0$.
 
 {{<br>}}
 
-The **conditional probability density function** of $Y$ given $X=x$ is defined
+The **conditional probability density function** of $Y$ given $X=x_0$ is defined
 
 $$
-f_Y( y \mid x) = \frac{ f_{XY}(x,y) }{ f_X(x)}
+f_Y( y \mid x_0) = \frac{ f_{XY}(x_0,y) }{ f_X(x_0)}
 $$
 
-The **conditional expected value** of $Y$ given $X=x$ is defined as
+The **conditional expected value of $Y$ given $X=x_0$** is a single number: the average of $Y$ over the outcomes where $X=x_0$. It is defined as
 
 {{<katex>}}
 $$
-\mathbb{E}( Y \mid X=x) =
+\mathbb{E}( Y \mid X=x_0) =
 \begin{cases}
-\displaystyle \sum_{y \in T_Y} y \, f_Y( y \mid x ), & \text{if } Y \text{ is discrete} \\[2em]
-\displaystyle \int_{T_Y} y \, f_Y( y \mid x ) \dy,   & \text{if } Y \text{ is continuous}
+\displaystyle \sum_{y \in T_Y} y \, f_Y( y \mid x_0 ), & \text{if } Y \text{ is discrete} \\[2em]
+\displaystyle \int_{T_Y} y \, f_Y( y \mid x_0 ) \dy,   & \text{if } Y \text{ is continuous}
 \end{cases}
 $$
 {{</katex>}}
 
-Now the function $v$ is the **regression function** of $Y$ based on $X$
+Doing this for every possible value $x$ gives a function of $x$, called the **regression function** of $Y$ based on $X$
 $$
 v(x) = \mathbb{E}(Y \mid X=x)
 $$
 
-And if we plug $X$ into the regression function, we get a random variable $v(X)$, called the **conditional expected value** of $Y$ given $X$, denoted $\mathbb{E}(Y \mid X)$.
+And if we plug $X$ into the regression function, we get a random variable $v(X)$, called the **conditional expected value of $Y$ given $X$**, denoted $\mathbb{E}(Y \mid X)$.
 
 {{<katex>}}
 $$
