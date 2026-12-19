@@ -236,7 +236,7 @@ $$
 
 ## Fundamental Property
 
-The random variable $\mathbb{E}(Y \mid X)$ has the following fundamental property:
+$\mathbb{E}(Y \mid X)$ has the following fundamental property:
 
 {{<br>}}
 
@@ -253,6 +253,28 @@ $$
 \end{aligned}
 $$
 {{</katex>}}
+
+<!--
+
+^ for the above, i should probably note that
+we're using the Y is continuous case and
+i should maybe replace the final line
+  &= \boxed{\mathbb{E}\left[ r(X) \, Y \right]}
+  with 
+  &= \boxed{\mathbb{E}_{f_{XY}}\left[ r(X) \, Y \right]}
+
+actually that said, how does line 2 become 3?
+
+  does it use The **conditional probability density function** of $Y$ given $X=x_0$ is defined
+
+    $$
+    f_Y( y \mid x_0) = \frac{ f_{XY}(x_0,y) }{ f_X(x_0)}
+    $$
+  
+  and the f_x(x) cancels?
+
+
+-->
 
 ## Coming up next
 
