@@ -469,11 +469,11 @@ int main()
 
 **Resampled Importance Sampling (RIS)** builds upon **Importance Resampling (IR/SIR)** to reduce variance for Monte Carlo integration.
 
-That's right. In a stroke of naming genius, we have two related techniques:
-- Sampling Importance Resampling (SIR) / Importance Resampling (IR)
-- Resampled Importance Sampling (RIS)
 
-That's not confusing at all...
+{{<br>}}
+> (Yup, **Sampling Importance Resampling** (IR/SIR) and **Resampled Importance Sampling** (RIS) are two separate techniques. That's not confusing at all... /s)
+
+{{<br>}}
 
 Anyway, we want to estimate an integral
 
@@ -489,7 +489,7 @@ I \approx \hat{I}_{MC} = \frac{1}{N}\sum_{i=1}^N \frac{ f( X^i ) }{p(X^i)}
 $$
 {{</katex>}}
 
-The **Resampled Importance Sampling** Monte Carlo estimator uses **SIR** to generate samples $\widetilde{X}$, and a weighting function $w^*$ to correct for the fact that the samples are only approximately distributed according to $p$, and that $p$ is unnormalized
+The **Resampled Importance Sampling** Monte Carlo estimator uses **SIR** to generate samples $\widetilde{X}$, and a correction weight $w^*$ that accounts for $p$ being unnormalized and only approximately sampled
 
 {{<katex>}}
 $$
@@ -502,13 +502,17 @@ w^*.
 $$
 {{</katex>}}
 
-The weighting function $w^*$ is simply an average of all the IR importance weights of the proposal samples $X^i$
+The correction weight $w^*$ is simply an average of all the IR importance weights of the proposal samples $X^i$
 
 <!-- normalized importance weight or nah? -->
+{{<katex>}}
 $$
-w^* = \frac{1}{M}\sum_{i=1}^M w( X^i )
-    = \frac{1}{M}\sum_{i=1}^M \frac{p(X^i)}{q(X^i)}
+\begin{aligned}
+w^* &= \frac{1}{M}\sum_{i=1}^M w( X^i ) \\
+    &= \frac{1}{M}\sum_{i=1}^M \frac{p(X^i)}{q(X^i)}
+\end{aligned}
 $$
+{{</katex>}}
 
 The basic RIS estimator is thus
 
@@ -516,7 +520,7 @@ The basic RIS estimator is thus
 $$
 \hat{I}_{RIS} =
 \frac{1}{N}\sum_{i=1}^N
-\left( \frac { f( \widetilde{X}^i ) } { p( \widetilde{X}^i ) } \right)
+\frac { f( \widetilde{X}^i ) } { p( \widetilde{X}^i ) }
 \cdot
 \frac{1}{M}\sum_{j=1}^M \frac{p(X^j)}{q(X^j)}
 $$
