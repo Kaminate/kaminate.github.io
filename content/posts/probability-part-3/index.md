@@ -52,15 +52,15 @@ $$
 
 {{<br>}}
 
-Throughout this post, the following denote sets of values, whose preimages are events:
+Throughout this post, the following denote individual values
 
-{{<katex>}}
+$$ x \in T_X , \quad y \in T_Y, $$
+
+and sets of values (whose preimages are events)
+
 $$
-A \subseteq T_X \\[1em]
-B \subseteq T_Y \\[1em]
-C \subseteq T_X \times T_Y
+A \subseteq T_X , \quad B \subseteq T_Y.
 $$
-{{</katex>}}
 
 > **Recall**:
 >
@@ -76,75 +76,101 @@ $$
 >
 > {{<br>}}
 >
-> As [shorthand]({{< ref "posts/probability-part-1/#notation-examples" >}}), for a single value $x \in T_X$ we write
+> As shorthand (see [notation examples]({{< ref "posts/probability-part-1/#notation-examples" >}})), for a single value we write
 > $$\lbrace X = x \rbrace = \lbrace X \in \lbrace x \rbrace \rbrace.$$
 >
 > ---
-
-The distribution of $(X,Y)$ is called the **joint distribution**, and is given by
-$$
-\mathbb{P}_{XY}( C ) = \mathbb{P}\left( (X,Y) \in C \right)
-$$
 
 The distributions of $X$ and $Y$ are called **marginal distributions**, and are given by
 
 {{<katex>}}
 $$
 \begin{aligned}
-\mathbb{P}_X( A ) &= \mathbb{P}\left( X \in A \right)
-\\  &= \mathbb{P}\left( (X,Y) \in A \times T_Y \right)
+\mathbb{P}_X( A )
+&= \mathbb{P}\left( X \in A \right) \\
+&= \mathbb{P}\left( X \in A, \, Y \in T_Y \right) \\
+&= \mathbb{P}\left( (X,Y) \in A \times T_Y \right)
 \\[1em]
 
-\mathbb{P}_Y( B ) &= \mathbb{P}\left( Y \in B \right)
-\\  &= \mathbb{P}\left( (X,Y) \in T_X \times B \right)
+\mathbb{P}_Y( B )
+&= \mathbb{P}\left( Y \in B \right) \\ 
+&= \mathbb{P}\left( X \in T_X, \, Y \in B \right) \\ 
+&= \mathbb{P}\left( (X,Y) \in T_X \times B \right)
 \end{aligned}
 $$
 {{</katex>}}
 
-A comma between events means both occur:
+### Joint Distribution
+
+The distribution of $(X,Y)$ is called the **joint distribution**, and is given by
 
 {{<katex>}}
 $$
 \begin{aligned}
-\mathbb{P}(X \in A,\ Y \in B)
-&= \mathbb{P}\left(\lbrace X \in A \rbrace \cap \lbrace Y \in B \rbrace\right)
+\mathbb{P}_{XY}( A \times B ) &= \mathbb{P}\left( X \in A,\ Y \in B \right)
+\\ &= \mathbb{P}\left(\lbrace X \in A \rbrace \cap \lbrace Y \in B \rbrace\right)
 \\ &= \mathbb{P}\left( (X,Y) \in A \times B \right)
 \end{aligned}
 $$
 {{</katex>}}
 
-Let the joint distribution of $(X,Y)$ be given by a density function $f_{XY}$, as shown below for the discrete, continuous, and mixed cases.
-
-For $x \in T_X$ and $y \in T_Y$:
+Let the joint distribution of $(X,Y)$ be given by a **joint density** function $f_{XY}$, as shown below for the discrete, continuous, and mixed cases.
 
 {{<br>}}
 
-| $X$        | $Y$        | Definition of $f_{XY}$                                                                |
-| ---        | ---        | ---                                                                                   |
-| Discrete   | Discrete   | {{<katex>}} $f_{XY}(x,y) = \mathbb{P}( X=x, Y=y)$                        {{</katex>}} |
-| Continuous | Continuous | {{<katex>}} $ \mathbb{P}((X,Y)\in C)      = \iint_C f_{XY}(x,y) \dx \dy$ {{</katex>}} |
-| Discrete   | Continuous | {{<katex>}} $ \mathbb{P}(X = x, Y\in B)   = \int_B f_{XY}(x,y) \dy$      {{</katex>}} |
-| Continuous | Discrete   | {{<katex>}} $ \mathbb{P}(X \in A, Y = y ) = \int_A f_{XY}(x,y) \dx$      {{</katex>}} |
+| $X$        | $Y$        | {{<katex>}} $\mathbb{P}(X \in A,\ Y \in B)$ {{</katex>}}                         |
+| ---        | ---        | ---                                                                                |
+| Discrete   | Discrete   | {{<katex>}} $\displaystyle = \sum_{x \in A} \sum_{y \in B} f_{XY}(x,y)$ {{</katex>}} |
+| Continuous | Continuous | {{<katex>}} $\displaystyle = \int_A \int_B f_{XY}(x,y) \dy \dx$ {{</katex>}}         |
+| Discrete   | Continuous | {{<katex>}} $\displaystyle = \sum_{x \in A} \int_B f_{XY}(x,y) \dy$ {{</katex>}}     |
+| Continuous | Discrete   | {{<katex>}} $\displaystyle = \int_A \sum_{y \in B} f_{XY}(x,y) \dx$ {{</katex>}}     |
 
 {{<br>}}
 
-Then the marginal density functions for $X$ and $Y$ can be found in terms of the joint density.
+Taking $A = \lbrace x \rbrace$ and $B = \lbrace y \rbrace$ recovers the discrete pointwise form $$f_{XY}(x,y) = \mathbb{P}(X = x,\ Y = y).$$
 
 {{<br>}}
 
-| Case              | Marginal Density function                                                         |
-| ---               | ---                                                                               |
-| $Y$ is discrete   | {{<katex>}} $f_X(x) = \sum_{y \in T_Y} f_{XY}(x,y), \quad x \in T_X$ {{</katex>}} |
-| $X$ is discrete   | {{<katex>}} $f_Y(y) = \sum_{x \in T_X} f_{XY}(x,y), \quad y \in T_Y$ {{</katex>}} |
-| $Y$ is continuous | {{<katex>}} $f_X(x) = \int_{T_Y} f_{XY}(x,y) \dy, \quad x \in T_X$   {{</katex>}} |
-| $X$ is continuous | {{<katex>}} $f_Y(y) =\int_{T_X} f_{XY}(x,y) \dx, \quad y \in T_Y$    {{</katex>}} |
+The **marginal density** functions can be found in terms of the **joint density**. The marginal density $f_X$ is in terms of the marginal distribution $\mathbb{P}_X$
+
+{{<katex>}}
+$$
+\begin{aligned}
+\mathbb{P}_X(A) &= \left\{ \begin{array}{ll}
+  \displaystyle \sum_{x \in A} f_X(x), & X \text{ disc.} \\[2em]
+  \displaystyle \int_{A} f_X(x)\,dx, & X \text{ cont.}
+\end{array} \right\} = \mathbb{P}(X \in A,\ Y \in T_Y) \\[3em]
+&= \begin{cases}
+  \displaystyle \sum_{x \in A} f_X(x) = \left\{ \begin{array}{ll}
+    \displaystyle \sum_{x \in A} \sum_{y \in T_Y} f_{XY}(x,y), & Y \text{ disc.} \\[1.5em]
+    \displaystyle \sum_{x \in A} \int_{T_Y} f_{XY}(x,y)\,dy, & Y \text{ cont.}
+  \end{array} \right\}, & X \text{ disc.} \\[5em]
+  \displaystyle \int_A f_X(x)\,dx = \left\{ \begin{array}{ll}
+    \displaystyle \int_A \sum_{y \in T_Y} f_{XY}(x,y)\,dx, & Y \text{ disc.} \\[1.5em]
+    \displaystyle \int_A \int_{T_Y} f_{XY}(x,y)\,dy\,dx, & Y \text{ cont.}
+  \end{array} \right\}, & X \text{ cont.}
+\end{cases}
+\end{aligned}
+$$
+{{</katex>}}
+
+Since this holds for every $A$, the outside $\sum$ or $\int$ can be dropped. Doing the same for $f_Y$ gives the following table:
+
+{{<br>}}
+
+| Case              | Marginal Density function                                                      |
+| ---               | ---                                                                            |
+| $Y$ is discrete   | {{<katex>}} $\displaystyle f_X(x) = \sum_{y \in T_Y} f_{XY}(x,y)$ {{</katex>}} |
+| $X$ is discrete   | {{<katex>}} $\displaystyle f_Y(y) = \sum_{x \in T_X} f_{XY}(x,y)$ {{</katex>}} |
+| $Y$ is continuous | {{<katex>}} $\displaystyle f_X(x) = \int_{T_Y} f_{XY}(x,y) \dy$   {{</katex>}} |
+| $X$ is continuous | {{<katex>}} $\displaystyle f_Y(y) =\int_{T_X} f_{XY}(x,y) \dx$    {{</katex>}} |
  
 ## Independence
 
-If $X$ and $Y$ are independent, then
+If $X$ and $Y$ are independent, then for all $x, y$
 
 $$
-f_{XY}( x, y ) = f_X(x) \thinspace f_Y(y), \quad (x,y) \in T_X \times T_Y.
+f_{XY}( x, y ) = f_X(x) \thinspace f_Y(y).
 $$
 
 Now suppose that instead of $X$ and $Y$, we have a sequence $\mathbf{X}$ of $n$ independent random variables $X_i : S \to T$, each taking values in the same set $T$ with common density $g$.
@@ -153,25 +179,29 @@ $$
 \mathbf{X} = (X_1, \dots, X_n)
 $$
 
-Then, the joint density $f_{\mathbf{X}}$ of $\mathbf{X}$ is
+Then for all $(x_1, \dots, x_n) \in T^n$, the **joint density** $f_{\mathbf{X}}$ of $\mathbf{X}$ is
 
 $$
-f_{\mathbf{X}}(x_1, \dots, x_n) = \prod_{i=1}^n g(x_i), \quad (x_1, \dots, x_n) \in T^n.
+f_{\mathbf{X}}(x_1, \dots, x_n) = \prod_{i=1}^n g(x_i).
 $$
 
 We say that $\mathbf{X}$ is a sequence of $n$ **independent, identically distributed** (**IID**) variables, or that $\mathbf{X}$ is a **random sample** of size $n$, where each $X_i$ is a sample draw from common density $g$ with observed value $x_i$.
 
 ## Conditional Expected Value
 
-Okay, going back to the joint random variable $(X,Y)$ again. Suppose we observe $X=x$.
+Okay, going back to the joint random variable $(X,Y)$ again.
 
-For $x \in T_X$ the **conditional probability density function** of $Y$ given $X=x$ is defined
+Suppose we observe $X=x$.
+
+{{<br>}}
+
+The **conditional probability density function** of $Y$ given $X=x$ is defined
 
 $$
-f_Y( y \mid x) = \frac{ f_{XY}(x,y) }{ f_X(x)}, \quad y \in T_Y
+f_Y( y \mid x) = \frac{ f_{XY}(x,y) }{ f_X(x)}
 $$
 
-For $x \in T_X$ the **conditional expected value** of $Y$ given $X=x$ is defined as
+The **conditional expected value** of $Y$ given $X=x$ is defined as
 
 {{<katex>}}
 $$
@@ -203,7 +233,11 @@ $$
 
 ## Fundamental Property
 
-The fundamental property of the random variable $\mathbb{E}(Y \mid X)$ is, for every function $r : T_X \to \mathbb{R}$,
+The random variable $\mathbb{E}(Y \mid X)$ has the following fundamental property:
+
+{{<br>}}
+
+For every function $r : T_X \to \mathbb{R}$,
 
 {{<katex>}}
 $$
