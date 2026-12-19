@@ -201,34 +201,39 @@ Suppose we observe $X=x_0$.
 The **conditional probability density function** of $Y$ given $X=x_0$ is defined
 
 $$
-f_Y( y \mid x_0) = \frac{ f_{XY}(x_0,y) }{ f_X(x_0)}
+f_{Y \mid X}( y \mid x_0) = \frac{ f_{XY}(x_0,y) }{ f_X(x_0)}
 $$
 
 The **conditional expected value of $Y$ given $X=x_0$** is a single number: the average of $Y$ over the outcomes where $X=x_0$. It is defined as
 
 {{<katex>}}
 $$
-\mathbb{E}( Y \mid X=x_0) =
+\mathbb{E}_{f_{Y \mid X}}[ Y \mid x_0 ] =
 \begin{cases}
-\displaystyle \sum_{y \in T_Y} y \, f_Y( y \mid x_0 ), & \text{if } Y \text{ is discrete} \\[2em]
-\displaystyle \int_{T_Y} y \, f_Y( y \mid x_0 ) \dy,   & \text{if } Y \text{ is continuous}
+\displaystyle \sum_{y \in T_Y} y \, f_{Y \mid X}( y \mid x_0 ), & \text{if } Y \text{ is discrete} \\[2em]
+\displaystyle \int_{T_Y} y \, f_{Y \mid X}( y \mid x_0 ) \dy,   & \text{if } Y \text{ is continuous}
 \end{cases}
 $$
 {{</katex>}}
 
-Doing this for every possible value $x$ gives a function of $x$, called the **regression function** of $Y$ based on $X$
+Treating $x$ as a variable instead of a fixed value gives a function of $x$, called the **regression function** of $Y$ based on $X$
+{{<katex>}}
 $$
-v(x) = \mathbb{E}(Y \mid X=x)
+\begin{aligned}
+v(x) &= \mathbb{E}_{f_{Y \mid X}}[ Y \mid x ] \\
+&= \mathbb{E}[ Y \mid X=x ]
+\end{aligned}
 $$
+{{</katex>}}
 
-And if we plug $X$ into the regression function, we get a random variable $v(X)$, called the **conditional expected value of $Y$ given $X$**, denoted $\mathbb{E}(Y \mid X)$.
+And if we plug $X$ into the regression function, we get a random variable $v(X)$, called the **conditional expected value of $Y$ given $X$**, denoted $\mathbb{E}[ Y \mid X ]$.
 
 {{<katex>}}
 $$
-v(X) = \mathbb{E}(Y \mid X) =
+v(X) = \mathbb{E}[ Y \mid X ] =
 \begin{cases}
-\displaystyle \sum_{y \in T_Y} y \, f_Y( y \mid X ),  & \text{if } Y \text{ is discrete} \\[2em]
-\displaystyle \int_{T_Y} y \, f_Y( y \mid X ) \dy,    & \text{if } Y \text{ is continuous}
+\displaystyle \sum_{y \in T_Y} y \, f_{Y \mid X}( y \mid X ),  & \text{if } Y \text{ is discrete} \\[2em]
+\displaystyle \int_{T_Y} y \, f_{Y \mid X}( y \mid X ) \dy,    & \text{if } Y \text{ is continuous}
 \end{cases}
 $$
 {{</katex>}}
@@ -236,7 +241,7 @@ $$
 
 ## Fundamental Property
 
-$\mathbb{E}(Y \mid X)$ has the following fundamental property:
+$\mathbb{E}[ Y \mid X ]$ has the following fundamental property:
 
 {{<br>}}
 
@@ -245,36 +250,18 @@ For every function $r : T_X \to \mathbb{R}$,
 {{<katex>}}
 $$
 \begin{aligned}
-\boxed{\mathbb{E}_{f_X}\left[ r(X) \, \mathbb{E}(Y \mid X) \right]}
-&= \int_{T_X} r(x) \, \mathbb{E}(Y \mid X = x) \, f_X(x) \, \dx \\
-&= \int_{T_X} r(x) \left( \int_{T_Y} y \, f_Y(y \mid x) \, \dy \right) f_X(x) \, \dx \\
+\boxed{\mathbb{E}_{f_X}\left[ r(X) \, \mathbb{E}[ Y \mid X ] \right]}
+&= \mathbb{E}_{f_X}\left[ r(X) \, v(X) \right] \\
+&= \int_{T_X} r(x) \, v(x) \, f_X(x) \, \dx \\
+&= \int_{T_X} r(x) \left( \int_{T_Y} y \, f_{Y \mid X}(y \mid x) \, \dy \right) f_X(x) \, \dx \\
+&= \int_{T_X} r(x) \int_{T_Y} y \, \left( \frac{ f_{XY}(x, y) }{ f_X(x) } \right) \dy \, f_X(x) \, \dx \\
 &= \int_{T_X} \int_{T_Y} r(x) \, y \, f_{XY}(x, y) \, \dy \, \dx \\
-&= \boxed{\mathbb{E}\left[ r(X) \, Y \right]}
+&= \boxed{\mathbb{E}_{f_{XY}}\left[ r(X) \, Y \right]}
 \end{aligned}
 $$
 {{</katex>}}
 
-<!--
-
-^ for the above, i should probably note that
-we're using the Y is continuous case and
-i should maybe replace the final line
-  &= \boxed{\mathbb{E}\left[ r(X) \, Y \right]}
-  with 
-  &= \boxed{\mathbb{E}_{f_{XY}}\left[ r(X) \, Y \right]}
-
-actually that said, how does line 2 become 3?
-
-  does it use The **conditional probability density function** of $Y$ given $X=x_0$ is defined
-
-    $$
-    f_Y( y \mid x_0) = \frac{ f_{XY}(x_0,y) }{ f_X(x_0)}
-    $$
-  
-  and the f_x(x) cancels?
-
-
--->
+(note: the above assumes continuous $X$ and $Y$)
 
 ## Coming up next
 
