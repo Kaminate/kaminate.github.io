@@ -260,7 +260,7 @@ $$
 {{<katex>}}
 $$
 \begin{aligned}
-\operatorname{Var}(X)
+\mathbb{V}[X]
 &= \mathbb{E}\left[(X-\mu)^2\right] \\
 &= \mathbb{E}\left[X^2-2\mu X+\mu^2\right] \\
 &= \mathbb{E}[X^2]- \mathbb{E}[2\mu X]+ \mathbb{E}[ \mu^2 ] \\
@@ -274,7 +274,7 @@ If $X$ is discrete with PMF $p_X$, then:
 
 {{<katex>}}
 $$
-\operatorname{Var}_{p_X}(X) = \sum _{x \in S} (x-\mu)^2 \, p_X(x)
+\mathbb{V}_{p_X}[X] = \sum _{x \in S} (x-\mu)^2 \, p_X(x)
 $$
 {{</katex>}}
 
@@ -282,7 +282,7 @@ If $X$ is continuous with PDF $f_X$, then:
 
 {{<katex>}}
 $$
-\operatorname{Var}_{f_X}(X) = \int _S (x - \mu)^2 \, f_X(x) \, \dx
+\mathbb{V}_{f_X}[X] = \int _S (x - \mu)^2 \, f_X(x) \, \dx
 $$
 {{</katex>}}
 
@@ -336,7 +336,7 @@ Then, the **variance** is equal to the _moment of inertia_ divided by total mass
 {{<katex>}}
 $$
 \begin{aligned}
-\operatorname{Var}_{f_X}(X) &= \mathbb{E}_{f_X} \left[ (X-\mu)^2 \right]  \\
+\mathbb{V}_{f_X}[X] &= \mathbb{E}_{f_X} \left[ (X-\mu)^2 \right]  \\
                             &= \int (x-\mu)^2 \, f_X(x) \, \dx             \\
                             &= \int (x-\mu)^2 \, \frac{\rho(x)}{M} \, \dx  \\
                             &= \frac{I_\mu}{M}.
@@ -354,9 +354,9 @@ $$
 &= \mathbb E\left[(\mathbf X-\boldsymbol\mu)^{\otimes 2}\right] \\[1em]
 &=
 \begin{bmatrix}
-\operatorname{Var}(X_1) & \operatorname{Cov}(X_1,X_2) & \operatorname{Cov}(X_1,X_3) \\
-\operatorname{Cov}(X_2,X_1) & \operatorname{Var}(X_2) & \operatorname{Cov}(X_2,X_3) \\
-\operatorname{Cov}(X_3,X_1) & \operatorname{Cov}(X_3,X_2) & \operatorname{Var}(X_3)
+\mathbb{V}[X_1] & \operatorname{Cov}(X_1,X_2) & \operatorname{Cov}(X_1,X_3) \\
+\operatorname{Cov}(X_2,X_1) & \mathbb{V}[X_2] & \operatorname{Cov}(X_2,X_3) \\
+\operatorname{Cov}(X_3,X_1) & \operatorname{Cov}(X_3,X_2) & \mathbb{V}[X_3]
 \end{bmatrix}\\[2em]
 &= \frac{\operatorname{tr}(\mathbf I_\mu)\mathbf 1-\mathbf I_\mu}{2M}.
 \end{aligned}
