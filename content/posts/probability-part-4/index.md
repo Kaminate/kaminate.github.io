@@ -25,7 +25,7 @@ $\gdef\iidsim{\overset{\mathrm{iid}}{\sim}}$
 
 ## Intro
 
-In [Part I]({{< ref "posts/probability-part-1" >}}), [Part II]({{< ref "posts/probability-part-2" >}}), and [Part III]({{< ref "posts/probability-part-3" >}}), we built up from the basics to **random variables**, **Monte Carlo integration**, and **joint random variables**. In this post we will expand on **Monte Carlo integration** with sampling using the **inversion method**, **importance sampling**, and **importance resampling**.
+In [Part I]({{< ref "posts/probability-part-1" >}}), [Part II]({{< ref "posts/probability-part-2" >}}), and [Part III]({{< ref "posts/probability-part-3" >}}), we built up from the basics to **random variables**, **joint random variables**, and **Monte Carlo integration**. In this post we will expand on **Monte Carlo integration** with sampling using the **inversion method**, **importance sampling**, and **importance resampling**.
 
 ## Inversion Method Sampling
 

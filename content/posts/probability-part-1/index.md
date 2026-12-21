@@ -563,7 +563,7 @@ From $f_X$, you can see that the dart is more likely to land in an outer ring th
 
 ## Coming up next
 
-Now we have the basic concepts leading up to **random variables**. Next in [Part II]({{< ref "posts/probability-part-2" >}}), we will build up to **Monte Carlo integration**.
+Now we have the basic concepts leading up to **random variables**. Next in [Part II]({{< ref "posts/probability-part-2" >}}), we will look at the **expected value** and **variance** of a **random variable**, and the **law of the unconscious statistician**.
 
 ---
 
