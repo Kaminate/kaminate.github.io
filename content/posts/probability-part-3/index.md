@@ -167,6 +167,40 @@ Since this holds for every $A$, the outside $\sum$ or $\int$ can be dropped. Doi
 
 {{<br>}}
 
+## Two-variable LOTUS
+
+[LOTUS]({{< ref "posts/probability-part-2/#law-of-the-unconscious-statistician" >}}) extends to functions of two random variables. For any function $g(x,y)$, we integrate against the joint density:
+
+{{<katex>}}
+$$
+\mathbb{E} \left[g(X,Y) \right] = \iint g(x,y) \, f_{XY}(x,y) \dy \dx
+$$
+{{</katex>}}
+
+
+## Expected Value Linearity
+
+Using two-variable LOTUS, we can prove that expected value is linear (shown for continuous $X$ and $Y$):
+
+{{<katex>}}
+$$
+\begin{aligned}
+\boxed{
+\mathbb{E}[ aX + bY] }
+        &= \iint ( ax + by ) \, f_{XY}(x,y) \dy \dx
+\\[1em] &= a \iint  x \, f_{XY}(x,y) \dy \dx &&+ b \iint y \, f_{XY}(x,y) \dy \dx 
+\\[1em] &= a \int x \left( \int f_{XY}(x,y) \dy \right) \dx &&+ b \int y \left( \int f_{XY}(x,y) \dx \right) \dy
+\\[1em] &= a \int x \, f_X(x)  \dx &&+ b \int y \, f_{Y}(y) \dy
+\\[1em] &= \boxed{ a \, \mathbb{E}[X]  + b \, \mathbb{E}[Y] }
+\end{aligned}
+$$
+{{</katex>}}
+
+This extends to any finite sum, for example:
+$$
+\mathbb{E} \left[ \sum_{i=1}^n a_i \thinspace X_i \right]
+= \sum_{i=1}^n a_i \thinspace \mathbb{E}  [ X_i ] 
+$$
  
 ## Independence
 
@@ -175,6 +209,27 @@ If $X$ and $Y$ are independent, then for all $x, y$
 $$
 f_{XY}( x, y ) = f_X(x) \thinspace f_Y(y).
 $$
+
+### Expected Value of Independent Products
+
+Using two-variable LOTUS, we can prove that, for independent $X$ and $Y$ and any functions $r$ and $s$, the expected value of the product is the product of the expected values (shown for continuous $X$ and $Y$):
+
+{{<katex>}}
+$$
+\begin{aligned}
+\boxed{ \mathbb{E} \left[ r(X) \, s(Y) \right] }
+        &= \iint r(x) \, s(y) \, f_{XY}(x,y) \dy \dx
+\\[1em] &= \iint r(x) \, s(y) \, f_X(x) \, f_Y(y) \dy \dx
+\\[1em] &= \left( \int r(x) \, f_X(x) \dx \right) \left( \int s(y) \, f_Y(y) \dy \right)
+\\[1em] &= \boxed{ \mathbb{E}[r(X)] \, \mathbb{E}[s(Y)] }
+\end{aligned}
+$$
+{{</katex>}}
+
+The simplest case, with $r(x) = x$ and $s(y) = y$, gives 
+$$\mathbb{E}[XY] = \mathbb{E}[X] \, \mathbb{E}[Y]$$
+
+### IID
 
 Now suppose that instead of $X$ and $Y$, we have a sequence $\mathbf{X}$ of $n$ independent random variables $X_i : S \to T$, each taking values in the same set $T$ with common density $g$.
 
@@ -211,6 +266,7 @@ $$
 \mathbb{E}_p[X]
 $$
 {{</katex>}}
+
 
 ## Monte Carlo Integration
 
@@ -304,6 +360,19 @@ $$
 \frac{1}{n}\sum_{i=1}^n\frac{f(X_i)}{p(X_i)}
 \approx
 \int f(x) \thinspace \dx
+$$
+{{</katex>}}
+
+The estimator is also **unbiased**, that is its expected value is exactly $I$ for _any_ $n$. By linearity of expected value:
+
+{{<katex>}}
+$$
+\begin{aligned}
+\mathbb{E}_p\left[\widehat{I}^{(n)}\right]
+&= \frac{1}{n}\sum_{i=1}^n \mathbb{E}_p\left[\widehat{I}_i^{(1)}\right]
+\\[1em]&= \frac{1}{n}\sum_{i=1}^n I
+\\[1em]&= I
+\end{aligned}
 $$
 {{</katex>}}
 
@@ -483,12 +552,50 @@ Integral estimate: 2.00179
 
 Currently, only **Monte Carlo** integration is capable of solving the general rendering equation. However, due to its random nature, **variance** shows up as noise in the rendered image. Reducing variance improves image quality. So first we need a way to measure the variance of a Monte Carlo estimator.
 
-```cpp
-// ----------------------------------------
-//                   TODO 
-// ----------------------------------------
-```
+Plugging in our unbiased estimator 
 
+{{<katex>}}
+$$
+\widehat{I}^{(n)}
+=
+\frac{1}{n}\sum_{i=1}^n Y_i, \quad \text{ where } Y_i=\dfrac{f(X_i)}{p(X_i)} 
+$$
+{{</katex>}}
+
+ into the equation of variance,
+
+$$
+\mathbb{V}[Z] = \mathbb{E}[Z^2] - \mathbb{E}[Z]^2
+$$
+
+ we get
+
+{{<katex>}}
+$$
+\begin{aligned}
+\boxed{
+\mathbb{V} \left[ \widehat{I}^{(n)} \right] }
+&= \mathbb{E} \left[ \left(\widehat{I}^{(n)} \right)^2 \right]
+ - \mathbb{E} \left[ \widehat{I}^{(n)} \right]^2
+\\[1em] &= \mathbb{E} \left[ \left(\widehat{I}^{(n)} \right)^2 \right] - I^2
+\\[1em] &= \mathbb{E} \left[ \left( \frac{1}{n}\sum_{i=1}^n Y_i \right)^2 \right] - I^2
+\\[1em] &= \mathbb{E} \left[ \frac{1}{n^2}\sum_{i=1}^n \sum_{j=1}^n Y_i Y_j \right] - I^2
+\\[1em] &=  \frac{1}{n^2}\sum_{i=1}^n \sum_{j=1}^n \mathbb{E} \left[ Y_i Y_j \right] - I^2
+\\[1em] &=  \frac{1}{n^2} \left( \sum_{i=1}^n \mathbb{E}[ Y_i^2 ] + \sum_{i \neq j}  \mathbb{E} [ Y_i ] \mathbb{E}[Y_j ] \right) - I^2
+\\[1em] &=  \frac{1}{n^2} \left( n \, \mathbb{E}[ Y_1^2 ] + \sum_{i \neq j}  I^2 \right) - I^2
+\\[1em] &=  \frac{1}{n^2} \left( n \, \mathbb{E}[ Y_1^2 ] + n(n-1)  I^2 \right) - I^2
+\\[1em] &=  \frac{1}{n} \, \mathbb{E}[ Y_1^2 ] + \frac{n-1}{n}I^2 - I^2
+\\[1em] &=  \frac{1}{n} \, \mathbb{E}[ Y_1^2 ] + \left( \frac{n-1}{n} - 1 \right) I^2
+\\[1em] &=  \frac{1}{n} \, \mathbb{E}[ Y_1^2 ] - \frac{1}{n} \, I^2
+\\[1em] &=  \frac{1}{n}  \left( \mathbb{E}[ Y_1^2 ] - I^2 \right)
+\\[1em] &= \boxed{ \frac{1}{n}  \mathbb{V}[Y_1] }
+\end{aligned}
+$$
+{{</katex>}}
+
+The estimator's variance $\sigma^2$ shrinks as $\dfrac{1}{n}$, so the standard deviation $\sigma$ shrinks as $\dfrac{1}{\sqrt{n}}$.
+
+Halving the noise takes 4 times as many samples.
  
 ## Conditional Expected Value
 

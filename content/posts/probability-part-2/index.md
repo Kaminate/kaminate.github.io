@@ -62,24 +62,19 @@ $$
 
 The integral is taken over all possible values $x$ of $X$. Here, $p(x)$ is the **probability density function** (PDF) $f_X(x)$, the probability density at $x$.
 
-{{<br>}}
-
----
-
-Note: The **expected value** of a constant $c\in\mathbb{R}$ is the constant itself. \
-The constant $c$ can be thought of as a discrete **random variable** that takes the value $c$ with probability $1$.
-$$
-\mathbb{E}[c]=c
-$$
-
----
-
-{{<br>}}
 
 The **expected value** of $X$ is also called the _mean_ of the distribution of $X$ and is frequently denoted $\mu$. In physics, the mean is the center of mass, the balance point.
 
 ![](mean_discrete.png)
 ![](mean_continuous.png)
+
+### Expected Value of a Constant
+
+A constant $c \in \mathbb{R}$ can be thought of as a discrete **random variable** that takes on the value $c$ with probability $1$.
+
+$$
+\mathbb{E}[c] = \sum_x x \thinspace \mathbf{1}_{ \lbrace x=c \rbrace } = c
+$$
 
 ### Moment
 
