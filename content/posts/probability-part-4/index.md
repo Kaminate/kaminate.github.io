@@ -526,8 +526,34 @@ $$
 $$
 {{</katex>}}
 
-Proof of unbiasedness:
+### Proof of unbiasedness:
 
+Starting with the identity
+
+- [Conditional Expected Value fundamental property]({{<ref "posts/probability-part-3/#fundamental-property">}})
+
+fo
+
+{{<katex>}}
+$$
+\mathbb{E}_{f_{XY}}[r(X)\,Y] = 
+\mathbb{E}_{f_X}
+\left[ 
+\mathbb{E}_Y[ Y | X ]
+
+\cdot X
+
+\right]
+
+$$
+{{</katex>}}
+
+ \mathbb{E}_Y[ Y | X ]  
+
+
+$$
+\mathbb{E}_{f_{XY}}[XY] = \mathbb{E}_X\left[ \mathbb{E}_Y[ Y | X ] \cdot X \right]
+$$
 
 
 ## Sources
