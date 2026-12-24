@@ -4,10 +4,10 @@ date: 2026-10-11
 draft: false
 ---
 
-- [Probability Part I]({{< ref "posts/probability-part-1" >}})
-- [Probability Part II]({{< ref "posts/probability-part-2" >}}) $\leftarrow$ you are here
-- [Probability Part III]({{< ref "posts/probability-part-3" >}})
-- [Probability Part IV]({{< ref "posts/probability-part-4" >}})
+- [Probability Part I]({{<ref "posts/probability-part-1">}})
+- [Probability Part II]({{<ref "posts/probability-part-2">}}) $\leftarrow$ you are here
+- [Probability Part III]({{<ref "posts/probability-part-3">}})
+- [Probability Part IV]({{<ref "posts/probability-part-4">}})
 
 $$
 \gdef\dx{\thinspace \mathrm{d}x}
@@ -24,7 +24,7 @@ $\gdef\dr{\thinspace \mathrm{d}r}$
 
 ## Intro
 
-Last time, in [Part I]({{< ref "posts/probability-part-1" >}}), we covered the basic concepts leading up to **random variables** and their distributions. In this post, we will look at the **expected value** and **variance** of a **random variable**, and the **law of the unconscious statistician**. Along the way, we'll introduce the following terms:
+Last time, in [Part I]({{<ref "posts/probability-part-1">}}), we covered the basic concepts leading up to **random variables** and their distributions. In this post, we will look at the **expected value** and **variance** of a **random variable**, and the **law of the unconscious statistician**. Along the way, we'll introduce the following terms:
 
 {{<br>}}
 
@@ -170,7 +170,7 @@ So our weighted die has an **expected value** of approximately $3.86$, a little 
 
 ### Example: Dart throw
 
-Now let's look at the **expected value** of a continuous **random variable**. We're going to reuse the [dart throwing experiment]({{< ref "posts/probability-part-1/#continuous-random-variable" >}}) from part 1, where a dart lands uniformly over the area of a circular target of radius $R$. The **random variable** $X$ measures the distance from the bullseye, and we've already derived the PDF $p(r)$ as:
+Now let's look at the **expected value** of a continuous **random variable**. We're going to reuse the [dart throwing experiment]({{<ref "posts/probability-part-1/#continuous-random-variable">}}) from part 1, where a dart lands uniformly over the area of a circular target of radius $R$. The **random variable** $X$ measures the distance from the bullseye, and we've already derived the PDF $p(r)$ as:
 
 {{<katex>}}
 $$
@@ -267,7 +267,7 @@ $$
 
 
 
-{{< figure src="moment_of_inertia_about_mu.jpg"  >}}
+{{<figure src="moment_of_inertia_about_mu.jpg">}}
 
 In physics, the _moment of inertia_ $I_\mu$ of a mass distribution along a line measures its resistance to rotation about its center of mass $\mu$.
 
@@ -338,7 +338,7 @@ $$
 
 ## Coming up next
 
-We now have the **expected value**, **LOTUS**, and **variance** of a single **random variable**. In [Part III]({{< ref "posts/probability-part-3" >}}) we will look at tuples of **random variables**, called **joint random variables**, and independence, and use them to build up to the **law of large numbers** and **Monte Carlo integration**.
+We now have the **expected value**, **LOTUS**, and **variance** of a single **random variable**. In [Part III]({{<ref "posts/probability-part-3">}}) we will look at tuples of **random variables**, called **joint random variables**, and independence, and use them to build up to the **law of large numbers** and **Monte Carlo integration**.
 
 ## Sources
 

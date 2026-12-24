@@ -4,10 +4,10 @@ date: 2026-10-14
 draft: false
 ---
 
-- [Probability Part I]({{< ref "posts/probability-part-1" >}})
-- [Probability Part II]({{< ref "posts/probability-part-2" >}})
-- [Probability Part III]({{< ref "posts/probability-part-3" >}}) $\leftarrow$ you are here
-- [Probability Part IV]({{< ref "posts/probability-part-4" >}})
+- [Probability Part I]({{<ref "posts/probability-part-1">}})
+- [Probability Part II]({{<ref "posts/probability-part-2">}})
+- [Probability Part III]({{<ref "posts/probability-part-3">}}) $\leftarrow$ you are here
+- [Probability Part IV]({{<ref "posts/probability-part-4">}})
 
 $$
 \gdef\dx{\thinspace \mathrm{d}x}
@@ -24,14 +24,14 @@ $\gdef\dr{\thinspace \mathrm{d}r}$
 
 ## Intro
 
-In [Part I]({{< ref "posts/probability-part-1" >}}), and [Part II]({{< ref "posts/probability-part-2" >}}), we covered the basics of probability, leading up to **random variables** and their **expected value** and **variance**. In this post, we'll explore tuples of random variables, called **joint random variables**, and their distributions. Independence then lets us build up to the **law of large numbers** and **Monte Carlo integration**.
+In [Part I]({{<ref "posts/probability-part-1">}}), and [Part II]({{<ref "posts/probability-part-2">}}), we covered the basics of probability, leading up to **random variables** and their **expected value** and **variance**. In this post, we'll explore tuples of random variables, called **joint random variables**, and their distributions. Independence then lets us build up to the **law of large numbers** and **Monte Carlo integration**.
 
 ## Joint Random Variable
 
 A random experiment is modeled by a probability space $(S, \mathcal{S}, \mathbb{P})$, where:
-- $S$ - [Set of outcomes]({{< ref "posts/probability-part-1/#set-of-outcomes" >}})
-- $\mathcal{S}$ - [Event space]({{< ref "posts/probability-part-1/#event-space" >}})
-- $\mathbb{P}$ - [Probability measure]({{< ref "posts/probability-part-1/#probability-measure" >}}) $\mathbb{P} : \mathcal{S} \to [0,1]$, which assigns probabilities to events
+- $S$ - [Set of outcomes]({{<ref "posts/probability-part-1/#set-of-outcomes">}})
+- $\mathcal{S}$ - [Event space]({{<ref "posts/probability-part-1/#event-space">}})
+- $\mathbb{P}$ - [Probability measure]({{<ref "posts/probability-part-1/#probability-measure">}}) $\mathbb{P} : \mathcal{S} \to [0,1]$, which assigns probabilities to events
 
 {{<br>}}
 
@@ -66,17 +66,17 @@ $$
 >
 > ---
 >
-> The [_preimage_ **event**]({{< ref "posts/probability-part-1/#preimage-event" >}}) of $A$ under $X$ is
+> The [_preimage_ **event**]({{<ref "posts/probability-part-1/#preimage-event">}}) of $A$ under $X$ is
 > $$\lbrace X \in A \rbrace = X^{-1}(A) = \lbrace s \in S : X(s) \in A \rbrace \in \mathcal{S}.$$
 >
 > {{<br>}}
 >
-> The [probability distribution]({{< ref "posts/probability-part-1/#probability-distribution" >}}) $\mathbb{P}_X$ of $X$ assigns $A$ the probability of that event
+> The [probability distribution]({{<ref "posts/probability-part-1/#probability-distribution">}}) $\mathbb{P}_X$ of $X$ assigns $A$ the probability of that event
 > $$\mathbb{P}_X(A) = \mathbb{P}(X \in A) = \mathbb{P}\left(X^{-1}(A)\right).$$
 >
 > {{<br>}}
 >
-> As shorthand (see [notation examples]({{< ref "posts/probability-part-1/#notation-examples" >}})), for a single value we write
+> As shorthand (see [notation examples]({{<ref "posts/probability-part-1/#notation-examples">}})), for a single value we write
 > $$\lbrace X = x \rbrace = \lbrace X \in \lbrace x \rbrace \rbrace.$$
 >
 > ---
@@ -169,7 +169,7 @@ Since this holds for every $A$, the outside $\sum$ or $\int$ can be dropped. Doi
 
 ## Two-variable LOTUS
 
-[LOTUS]({{< ref "posts/probability-part-2/#law-of-the-unconscious-statistician" >}}) extends to functions of two random variables. For any function $g(x,y)$, we integrate against the joint density:
+[LOTUS]({{<ref "posts/probability-part-2/#law-of-the-unconscious-statistician">}}) extends to functions of two random variables. For any function $g(x,y)$, we integrate against the joint density:
 
 {{<katex>}}
 $$
@@ -204,7 +204,13 @@ $$
  
 ## Independence
 
-If $X$ and $Y$ are independent, then for all $x, y$
+$X$ and $Y$ are **independent** if knowing the value of one tells you nothing about the other.
+
+$$
+\mathbb{P}(X \in A,\ Y \in B) = \mathbb{P}(X \in A) \thinspace \mathbb{P}(Y \in B).
+$$
+
+For their densities, if $X$ and $Y$ are independent, then for all $x, y$
 
 $$
 f_{XY}( x, y ) = f_X(x) \thinspace f_Y(y).
@@ -227,7 +233,7 @@ $$
 {{</katex>}}
 
 The simplest case, with $r(x) = x$ and $s(y) = y$, gives 
-$$\mathbb{E}[XY] = \mathbb{E}[X] \, \mathbb{E}[Y]$$
+$$\mathbb{E}[XY] = \mathbb{E}[X] \thinspace \mathbb{E}[Y]$$
 
 ### IID
 
@@ -278,7 +284,7 @@ Monte Carlo techniques use repeated random sampling, and are so named after the 
 
 {{<katex>}}
 $$
-\widehat{I}^{(n)}
+\hat{I}^{(n)}
 =
 \frac{1}{n}\sum_{i=1}^n\frac{f(X_i)}{p(X_i)}
 \approx
@@ -295,7 +301,7 @@ I = \int f(x) \thinspace \dx.
 $$
 
 Do we have anything in our toolbox that contains an __integral__ of a __function__?\
-We do! By [**LOTUS**]({{< ref "posts/probability-part-2/#law-of-the-unconscious-statistician" >}}), the **expected value** of a function $g(X)$ is:
+We do! By [**LOTUS**]({{<ref "posts/probability-part-2/#law-of-the-unconscious-statistician">}}), the **expected value** of a function $g(X)$ is:
 $$
 \mathbb{E}_p\left[g(X)\right] = \int g(x) \thinspace p(x) \thinspace \dx
 $$
@@ -322,15 +328,15 @@ Now the **LLN** informally tells us that the _sample mean_ converges to the **ex
 Define the single-sample **random variable**
 
 $$
-\widehat{I}^{(1)} = \frac{f(X)}{p(X)} , \qquad
-\mathbb{E}_p\left[\widehat{I}^{(1)}\right]
+\hat{I}^{(1)} = \frac{f(X)}{p(X)} , \qquad
+\mathbb{E}_p\left[\hat{I}^{(1)}\right]
 = I.
 $$
 
 Then draw independent samples $(X_1, \dots, X_n)$ from $p$. Each sample gives an independent single-sample estimate:
 
 $$
-\widehat{I}_i^{(1)} = \frac{f(X_i)}{p(X_i)}.
+\hat{I}_i^{(1)} = \frac{f(X_i)}{p(X_i)}.
 $$
 
 Their _sample mean_ converges to $I$:
@@ -338,10 +344,10 @@ Their _sample mean_ converges to $I$:
 {{<katex>}}
 $$
 \begin{aligned}
-\widehat{I}^{(n)}
-&= \frac{1}{n} \sum_{i=1}^n \widehat{I}_i^{(1)}
+\hat{I}^{(n)}
+&= \frac{1}{n} \sum_{i=1}^n \hat{I}_i^{(1)}
 &&\xrightarrow[n \to \infty]{}
-\mathbb{E}_p\left[ \widehat{I}^{(1)}\right] \\[1em]
+\mathbb{E}_p\left[ \hat{I}^{(1)}\right] \\[1em]
 
 &= \frac{1}{n} \sum_{i=1}^n \frac{f(X_i)}{p(X_i)}
 &&\xrightarrow[n \to \infty]{}
@@ -355,7 +361,7 @@ This gives us the full definition of **Monte Carlo integration**
 
 {{<katex>}}
 $$
-\widehat{I}^{(n)}
+\hat{I}^{(n)}
 =
 \frac{1}{n}\sum_{i=1}^n\frac{f(X_i)}{p(X_i)}
 \approx
@@ -368,8 +374,8 @@ The estimator is also **unbiased**, that is its expected value is exactly $I$ fo
 {{<katex>}}
 $$
 \begin{aligned}
-\mathbb{E}_p\left[\widehat{I}^{(n)}\right]
-&= \frac{1}{n}\sum_{i=1}^n \mathbb{E}_p\left[\widehat{I}_i^{(1)}\right]
+\mathbb{E}_p\left[\hat{I}^{(n)}\right]
+&= \frac{1}{n}\sum_{i=1}^n \mathbb{E}_p\left[\hat{I}_i^{(1)}\right]
 \\[1em]&= \frac{1}{n}\sum_{i=1}^n I
 \\[1em]&= I
 \end{aligned}
@@ -413,7 +419,7 @@ The Monte Carlo estimator also works for finite sums.
 
 {{<katex>}}
 $$
-\widehat{S}^{(n)}
+\hat{S}^{(n)}
 =
 \frac{1}{n}\sum_{i=1}^n\frac{v_{X_i}}{p(X_i)} \approx \sum_{k=1}^5 v_k
 $$
@@ -428,7 +434,7 @@ Here, $v_{X_i}$ is a random element of the vector $v$, selected using the random
 {{<katex>}}
 $$
 \begin{aligned}
-\widehat{S}^{(n)}
+\hat{S}^{(n)}
 &=
 \frac{1}{n}\sum_{i=1}^n\frac{v_{X_i}}{ ( \frac{1}{5} )} \\[2em]
 &=\frac{5}{n}\sum_{i=1}^n v_{X_i}.
@@ -470,16 +476,16 @@ S is approximately equal to 164.873
 
 ### Example: $\int_0^\pi \sin(x) \thinspace \mathrm{d}x$
 
-Let's find an _estimator_ $\widehat{I}^{(n)}$ for the integral
+Let's find an _estimator_ $\hat{I}^{(n)}$ for the integral
 
 $$
-\widehat{I}^{(n)} \approx \int_0^\pi \sin(x) \thinspace \dx
+\hat{I}^{(n)} \approx \int_0^\pi \sin(x) \thinspace \dx
 $$
 
 According to **Monte Carlo integration**, we can estimate an integral by averaging the values $\dfrac{f(X_i)}{p(X_i)}$.
 {{<katex>}}
 $$
-\widehat{I}^{(n)}
+\hat{I}^{(n)}
 =
 \frac{1}{n}\sum_{i=1}^n\frac{f(X_i)}{p(X_i)}
 \approx
@@ -499,7 +505,7 @@ The _estimator_ is thus:
 {{<katex>}}
 $$
 \begin{aligned}
-\widehat{I}^{(n)}
+\hat{I}^{(n)}
 &= \frac{1}{n}\sum_{i=1}^n\frac{f(X_i)}{p(X_i)} \\[1em]
 &= \frac{1}{n} \sum _{i=1}^n \frac{ \left( \sin(X_i) \right) }{ \left( \dfrac{1}{\pi} \right) }\\[1em]
 &= \frac{\pi}{n} \sum _{i=1}^n \sin(X_i)
@@ -511,7 +517,7 @@ The intuition is that, because $p$ is uniform, our _estimator_ approximates the 
 
 {{<katex>}}
 $$
-\widehat{I}^{(n)}
+\hat{I}^{(n)}
 =
 \underbrace{\pi}_{\text{width}}
 \cdot
@@ -548,7 +554,7 @@ int main()
 Integral estimate: 2.00179
 ```
 
-## Variance of the Monte Carlo Estimator
+### Variance of the Monte Carlo Estimator
 
 Currently, only **Monte Carlo** integration is capable of solving the general rendering equation. However, due to its random nature, **variance** shows up as noise in the rendered image. Reducing variance improves image quality. So first we need a way to measure the variance of a Monte Carlo estimator.
 
@@ -556,7 +562,7 @@ Plugging in our unbiased estimator
 
 {{<katex>}}
 $$
-\widehat{I}^{(n)}
+\hat{I}^{(n)}
 =
 \frac{1}{n}\sum_{i=1}^n Y_i, \quad \text{ where } Y_i=\dfrac{f(X_i)}{p(X_i)} 
 $$
@@ -574,10 +580,10 @@ $$
 $$
 \begin{aligned}
 \boxed{
-\mathbb{V} \left[ \widehat{I}^{(n)} \right] }
-&= \mathbb{E} \left[ \left(\widehat{I}^{(n)} \right)^2 \right]
- - \mathbb{E} \left[ \widehat{I}^{(n)} \right]^2
-\\[1em] &= \mathbb{E} \left[ \left(\widehat{I}^{(n)} \right)^2 \right] - I^2
+\mathbb{V} \left[ \hat{I}^{(n)} \right] }
+&= \mathbb{E} \left[ \left(\hat{I}^{(n)} \right)^2 \right]
+ - \mathbb{E} \left[ \hat{I}^{(n)} \right]^2
+\\[1em] &= \mathbb{E} \left[ \left(\hat{I}^{(n)} \right)^2 \right] - I^2
 \\[1em] &= \mathbb{E} \left[ \left( \frac{1}{n}\sum_{i=1}^n Y_i \right)^2 \right] - I^2
 \\[1em] &= \mathbb{E} \left[ \frac{1}{n^2}\sum_{i=1}^n \sum_{j=1}^n Y_i Y_j \right] - I^2
 \\[1em] &=  \frac{1}{n^2}\sum_{i=1}^n \sum_{j=1}^n \mathbb{E} \left[ Y_i Y_j \right] - I^2
@@ -646,7 +652,7 @@ $$
 {{</katex>}}
 
 
-## Fundamental Property
+### Fundamental Property
 
 $\mathbb{E}[ Y \mid X ]$ has the following fundamental property:
 
@@ -670,9 +676,208 @@ $$
 
 (note: the above assumes continuous $X$ and $Y$)
 
+## Homework
+
+### Question 1
+{{<indent-open>}}
+Prove $\mathbb{V}[aX] = a^2\thinspace\mathbb{V}[X]$.
+{{<details-open "Answer">}}
+
+Starting with the variance equation
+
+$$
+\mathbb{V}[X] = \mathbb{E}[X^2] - \mathbb{E}[X]^2,
+$$
+
+plug in $aX$ for $X$ and use linearity to pull out the constants
+
+{{<katex>}}
+$$
+\begin{aligned}
+\mathbb{V}[aX] &= \mathbb{E}[(aX)^2] -  \mathbb{E}[aX]^2
+            \\ &= a^2(\mathbb{E}[X^2]) - a^2(\mathbb{E}[X]^2)
+            \\ &= a^2(\mathbb{E}[X^2] - \mathbb{E}[X]^2)
+            \\ &= a^2\mathbb{V}[X].
+\end{aligned}
+$$
+{{</katex>}}
+{{<details-close>}}
+{{<indent-close>}}
+
+### Question 2
+{{<indent-open>}}
+Prove $\mathbb{V}[X+Y] = \mathbb{V}[X] + \mathbb{V}[Y]$ for independent $X, Y$.
+
+{{<details-open "Answer">}}
+
+{{<katex>}}
+$$
+\begin{aligned}
+\mathbb{V}[X+Y] &= \mathbb{E} \left[(X+Y)^2\right] - \mathbb{E}[X+Y]^2
+             \\ &= \mathbb{E} [X^2 + 2 XY + Y^2] - \left(\mathbb{E}[X] + \mathbb{E}[Y]\right)^2
+             \\ &= \mathbb{E} [X^2] + 2\,\mathbb{E}[XY] + \mathbb{E}[Y^2]
+             \\ &\quad - \mathbb{E}[X]^2 - 2\,\mathbb{E}[X]\,\mathbb{E}[Y] - \mathbb{E}[Y]^2
+             \\ &= \mathbb{V} [X] + \mathbb{V} [Y] + 2\left( \mathbb{E}[XY] - \mathbb{E}[X]\,\mathbb{E}[Y] \right)
+             \\ &= \mathbb{V} [X] + \mathbb{V} [Y]
+\end{aligned}
+$$
+{{</katex>}}
+
+The last step uses independence: $\mathbb{E}[XY] = \mathbb{E}[X] \thinspace \mathbb{E}[Y]$.
+
+{{<details-close>}}
+{{<indent-close>}}
+
+### Question 3
+{{<indent-open>}}
+Let $\hat{I}^{(n)}=\dfrac{1}{n} \sum_{i=1}^n Y_i$ as before.
+
+Using your answers to Questions 1 and 2, show that $\mathbb{V}[\hat{I}^{(n)}] = \dfrac{1}{n}\mathbb{V}[Y_1]$, without ever writing $\mathbb{E}$.
+
+{{<details-open "Answer">}}
+
+{{<katex>}}
+$$
+\begin{aligned}
+\mathbb{V}\left[\hat{I}^{(n)}\right] &= \mathbb{V}\left[ \frac{1}{n} \sum_{i=1}^n Y_i \right]
+                             \\[1em] &= \frac{1}{n^2}\,\mathbb{V}\left[  \sum_{i=1}^n Y_i \right]
+                             \\[1em] &= \frac{1}{n^2} \sum_{i=1}^n \mathbb{V}[Y_i]
+                             \\[1em] &= \frac{1}{n^2} \left( n \, \mathbb{V}[Y_1] \right)
+                             \\[1em] &= \frac{1}{n}  \mathbb{V}[  Y_1 ] 
+\end{aligned}
+$$
+{{</katex>}}
+{{<details-close>}}
+{{<indent-close>}}
+
+### Question 4
+{{<indent-open>}}
+Suppose we wanted to estimate $\int_0^1 x^2\dx$ with Monte Carlo, and we're deciding to use either $p(x) = 1$ or $q(x) = 2x$ for the density.
+
+Find $\mathbb{V}[Y_1]$ for each. Which density is better, and by what factor?
+
+{{<details-open "Answer">}}
+
+{{<katex>}}
+$$
+\begin{aligned}
+\mathbb{V}_{p}[Y_1] &= \mathbb{E}_p\left[ Y_1 ^2 \right] - \mathbb{E}_p\left[ Y_1 \right]^2 
+            \\[1em] &= \mathbb{E}_p\left[\frac{f(X_1)^2}{p(X_1)^2}\right] - I^2
+            \\[1em] &= \int_0^1 \frac{f(x)^2}{p(x)^2} \, p(x) \dx  - \left(\frac{1}{3}\right)^2
+            \\[1em] &= \int_0^1 \frac{f(x)^2}{p(x)}  \dx  - \frac{1}{9}
+            \\[1em] &= \int_0^1 \frac{( x^2 )^2}{1} \dx  - \frac{1}{9}
+            \\[1em] &= \left[ \frac{x^5}{5}  \right]_0^1   - \frac{1}{9}
+            \\[1em] &= \frac{1}{5}   - \frac{1}{9}
+            \\[1em] &= \frac{4}{45}
+\end{aligned}
+$$
+{{</katex>}}
+
+{{<katex>}}
+$$
+\begin{aligned}
+\mathbb{V}_{q}[Y_1] &= \mathbb{E}_q\left[ Y_1 ^2 \right] - \mathbb{E}_q\left[ Y_1 \right]^2 
+            \\[1em] &= \mathbb{E}_q\left[\frac{f(X_1)^2}{q(X_1)^2}\right] - I^2
+            \\[1em] &= \int_0^1 \frac{f(x)^2}{q(x)^2} \, q(x) \dx  - \left(\frac{1}{3}\right)^2
+            \\[1em] &= \int_0^1 \frac{f(x)^2}{q(x)}  \dx  - \frac{1}{9}
+            \\[1em] &= \int_0^1 \frac{( x^2 )^2}{2x} \dx  - \frac{1}{9}
+            \\[1em] &= \int_0^1 \frac{ x^3 }{2} \dx  - \frac{1}{9}
+            \\[1em] &= \left[ \frac{x^4}{8}  \right]_0^1   - \frac{1}{9}
+            \\[1em] &= \frac{1}{8}   - \frac{1}{9}
+            \\[1em] &= \frac{1}{72}
+\end{aligned}
+$$
+{{</katex>}}
+
+$q(x)=2x$ is the better density.
+The estimator's variance is $\dfrac{\mathbb{V}_p[Y_1]}{\mathbb{V}_q[Y_1]} = 6.4$ times lower than that of $p(x)=1$.
+In other words, $100$ samples from $q$ are as good as $640$ samples from $p$.
+
+{{<details-close>}}
+{{<indent-close>}}
+
+### Question 5
+{{<indent-open>}}
+You draw one sample and reuse it $n$ times, so $X_1 = X_2 = \dots = X_n$.
+Is the estimator still unbiased?
+What's its variance?
+
+{{<details-open "Answer">}}
+
+Our new estimator is the same as the 1-sample estimator
+$$
+\frac{1}{n} \sum_{i=1}^n \frac{f(X_1)}{p(X_1)} = \frac{f(X_1)}{p(X_1)} = \hat{I}^{(1)}
+$$
+
+So although it's unbiased, its variance is $\mathbb{V}[Y_1]$ instead of $\dfrac{1}{n}\mathbb{V}[Y_1]$, and increasing $n$ doesn't help.
+
+{{<details-close>}}
+{{<indent-close>}}
+
+### Question 6
+{{<indent-open>}}
+
+Which $p$ would make the variance zero when estimating $\int_0^1  x^2 \dx$?
+
+{{<details-open "Answer">}}
+
+Starting with the variance of the Monte Carlo estimator
+$$
+\mathbb{V}\left[ \hat{I}^{(n)} \right] = \frac{1}{n}\mathbb{V}[Y_1]
+$$
+Setting it to $0$ gives
+
+{{<katex>}}
+$$
+\begin{aligned}
+0 &= \frac{1}{n}\mathbb{V}[Y_1]
+\\[1em] &= \mathbb{V}[Y_1]
+\\[1em] &= \mathbb{E}\left[\left(Y_1 - \mathbb{E}[Y_1] \right)^2\right]
+\\[1em] &= (Y_1 - \mathbb{E}[Y_1] )^2
+\\[1em] &= Y_1 - \mathbb{E}[Y_1]
+\\[1em] &= \frac{f(x)}{p(x)} - \mathbb{E}[Y_1]
+\end{aligned}
+$$
+{{</katex>}}
+
+Since our estimator is unbiased,
+$$
+\mathbb{E}\left[\hat{I}^{(n)}\right] = \mathbb{E}\left[\hat{I}^{(1)}\right] = \mathbb{E}\left[Y_1\right] = I = \int_0^1 x^2 \dx,
+$$
+so solving for $p(x)$ gives
+
+{{<katex>}}
+$$
+\begin{aligned}
+p(x) &= \frac{f(x)}{\mathbb{E}[Y_1]}
+\\[1em]&= \frac{x^2}{ \int_0^1 x^2 \dx }
+\\[2em]&= \frac{x^2}{ \left[ \dfrac{x^3}{3}\right]_0^1 }
+\\[3em]&= 3x^2.
+\end{aligned}
+$$
+{{</katex>}}
+
+Plugging $p$ back into our estimator, we have
+
+{{<katex>}}
+$$
+\begin{aligned}
+\frac{1}{n} \sum_{i=1}^n \frac{X_i^2}{3X_i^2} &= \frac{1}{n} \sum_{i=1}^n \frac{1}{3}
+\\[1em] &= \frac{1}{3}
+\\[1em] &= I.
+\end{aligned}
+$$
+{{</katex>}}
+
+Of course, this is impractical: normalizing $p$ requires the very integral it's used to estimate.
+
+{{<details-close>}}
+{{<indent-close>}}
+
+
 ## Coming up next
 
-In [Part IV]({{< ref "posts/probability-part-4" >}}) we will look at sampling using the **inversion method**, **importance sampling**, and **importance resampling**.
+In [Part IV]({{<ref "posts/probability-part-4">}}) we will look at sampling using the **inversion method**, **importance sampling**, and **importance resampling**.
 
 ## Sources
 

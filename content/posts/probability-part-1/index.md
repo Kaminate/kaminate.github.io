@@ -4,10 +4,10 @@ date: 2026-09-27
 draft: false
 ---
 
-- [Probability Part I]({{< ref "posts/probability-part-1" >}}) $\leftarrow$ you are here
-- [Probability Part II]({{< ref "posts/probability-part-2" >}})
-- [Probability Part III]({{< ref "posts/probability-part-3" >}})
-- [Probability Part IV]({{< ref "posts/probability-part-4" >}})
+- [Probability Part I]({{<ref "posts/probability-part-1">}}) $\leftarrow$ you are here
+- [Probability Part II]({{<ref "posts/probability-part-2">}})
+- [Probability Part III]({{<ref "posts/probability-part-3">}})
+- [Probability Part IV]({{<ref "posts/probability-part-4">}})
 
 $$
 \gdef\dx{\thinspace \mathrm{d}x}
@@ -563,7 +563,7 @@ From $f_X$, you can see that the dart is more likely to land in an outer ring th
 
 ## Coming up next
 
-Now we have the basic concepts leading up to **random variables**. Next in [Part II]({{< ref "posts/probability-part-2" >}}), we will look at the **expected value** and **variance** of a **random variable**, and the **law of the unconscious statistician**.
+Now we have the basic concepts leading up to **random variables**. Next in [Part II]({{<ref "posts/probability-part-2">}}), we will look at the **expected value** and **variance** of a **random variable**, and the **law of the unconscious statistician**.
 
 ---
 

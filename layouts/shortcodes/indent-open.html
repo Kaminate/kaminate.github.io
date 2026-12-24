@@ -1,0 +1,6 @@
+{{- $opens := len (findRE `\{\{<\s*indent-open\b` .Page.RawContent) -}}
+{{- $closes := len (findRE `\{\{<\s*indent-close\b` .Page.RawContent) -}}
+{{- if ne $opens $closes -}}
+  {{- errorf "%d indent-open but %d indent-close: %s" $opens $closes .Position -}}
+{{- end -}}
+<blockquote>
