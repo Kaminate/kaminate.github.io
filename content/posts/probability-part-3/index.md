@@ -7,7 +7,9 @@ draft: false
 - [Probability Part I]({{<ref "posts/probability-part-1">}})
 - [Probability Part II]({{<ref "posts/probability-part-2">}})
 - [Probability Part III]({{<ref "posts/probability-part-3">}}) $\leftarrow$ you are here
+<!--
 - [Probability Part IV]({{<ref "posts/probability-part-4">}})
+-->
 
 $$
 \gdef\dx{\thinspace \mathrm{d}x}
