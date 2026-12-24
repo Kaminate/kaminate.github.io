@@ -879,7 +879,7 @@ Of course, this is impractical: normalizing $p$ requires the very integral it's 
 
 ## Coming up next
 
-In [Part IV]({{<ref "posts/probability-part-4">}}) we will look at sampling using the **inversion method**, **importance sampling**, and **importance resampling**.
+Next, <!-- In [Part IV]({{<ref "posts/probability-part-4">}}) --> we will look at sampling using the **inversion method**, **importance sampling**, and **importance resampling**.
 
 ## Sources
 
