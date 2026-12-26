@@ -297,9 +297,7 @@ Leaving just the numerator as $M \to \infty$, which converges to $\int_A p(x) \d
 $$
 \begin{aligned}
 \Pr( \widetilde{X} \in A )
-
-&=  \frac{1}{M} \sum_{i=1}^M w(X^i) \,  1_{\lbrace X^i \in A \rbrace }
-\\ & \xrightarrow[M \to \infty]{} \mathbb{E}_q \left[w(X) \,  1_{\lbrace X \in A \rbrace }\right]
+&\xrightarrow[M \to \infty]{} \mathbb{E}_q \left[w(X) \,  1_{\lbrace X \in A \rbrace }\right]
 \\ &= \mathbb{E}_q \left[ \frac{p(X)}{q(X)} \,  1_{\lbrace X \in A \rbrace }\right] 
 \\ &= \int \frac{p(x)}{q(x)} \,  1_{\lbrace x \in A \rbrace } \, q(x) \dx
 \\ &= \int p(x) \,  1_{\lbrace x \in A \rbrace } \dx
@@ -504,7 +502,6 @@ $$
 
 The correction weight $w^*$ is simply an average of all the IR importance weights of the proposal samples $X^i$
 
-<!-- normalized importance weight or nah? -->
 {{<katex>}}
 $$
 \begin{aligned}
@@ -532,28 +529,51 @@ Starting with the identity
 
 - [Conditional Expected Value fundamental property]({{<ref "posts/probability-part-3/#fundamental-property">}})
 
-fo
-
 {{<katex>}}
 $$
-\mathbb{E}_{f_{XY}}[r(X)\,Y] = 
-\mathbb{E}_{f_X}
-\left[ 
-\mathbb{E}_Y[ Y | X ]
-
-\cdot X
-
-\right]
-
+\mathbb{E}_{f_{\mathbf{X}}}
+   \left[
+   \textcolor{seagreen}{r(\textcolor{chocolate}{\mathbf{X}})} \,
+   \mathbb{E}[ \textcolor{steelblue}{ Y } \mid \textcolor{chocolate}{ \mathbf{X} } ]
+   \right]
+= \mathbb{E}_{f_{\mathbf{X}Y}}\left[ \textcolor{seagreen}{r(\textcolor{chocolate}{\mathbf{X}})} \, \textcolor{steelblue}{Y} \right]
 $$
 {{</katex>}}
 
- \mathbb{E}_Y[ Y | X ]  
+We'll make the following substitutions:
 
+{{<katex>}}
+$$
+\begin{aligned}
+\textcolor{chocolate}{\mathbf{X}} &= \textcolor{chocolate}{( X^1, \dots, X^M)} \\[1em]
+\textcolor{seagreen}{r(\textcolor{chocolate}{\mathbf{X}})} &= \textcolor{seagreen}{\frac{1}{M}\sum_{j=1}^M \frac{p(\textcolor{chocolate}{X^j})}{q(\textcolor{chocolate}{X^j})} } \\[1.5em]
+\textcolor{steelblue}{Y} &= \textcolor{steelblue}{\frac{1}{N}\sum_{i=1}^N \frac{f(\widetilde{X}^i)}{p(\widetilde{X}^i)} }
+\end{aligned}
+$$
+{{</katex>}}
 
+Plugging in the RIS estimator $\hat{I}_{RIS} = \textcolor{seagreen}{r(\textcolor{chocolate}{\mathbf{X}})} \textcolor{steelblue}{Y}$,
+
+{{<katex>}}
 $$
-\mathbb{E}_{f_{XY}}[XY] = \mathbb{E}_X\left[ \mathbb{E}_Y[ Y | X ] \cdot X \right]
+\mathbb{E}_{f_{\mathbf{X}\widetilde{X}}}\left[ \hat{I}_{RIS} \right]
+=
+\mathbb{E}_{f_{\mathbf{X}}}
+\left[
+   \mathbb{E}
+   \left[ 
+      \textcolor{steelblue}
+      {
+         \frac{1}{N}\sum_{i=1}^N
+         \frac { f( \widetilde{X}^i ) } { p( \widetilde{X}^i ) }
+      }
+      \; \middle| \; \textcolor{chocolate}{\mathbf{X}}
+   \right]
+   \cdot \, 
+   \textcolor{seagreen}{\frac{1}{M}\sum_{j=1}^M \frac{p(\textcolor{chocolate}{X^j})}{q(\textcolor{chocolate}{X^j})}}
+\right]
 $$
+{{</katex>}}
 
 
 ## Sources

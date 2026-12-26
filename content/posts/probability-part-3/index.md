@@ -666,8 +666,7 @@ For every function $r : T_X \to \mathbb{R}$,
 $$
 \begin{aligned}
 \boxed{\mathbb{E}_{f_X}\left[ r(X) \, \mathbb{E}[ Y \mid X ] \right]}
-&= \mathbb{E}_{f_X}\left[ r(X) \, v(X) \right] \\
-&= \int_{T_X} r(x) \, v(x) \, f_X(x) \, \dx \\
+&= \int_{T_X} r(x) \, \mathbb{E}[ Y \mid X =x ] \, f_X(x) \, \dx \\
 &= \int_{T_X} r(x) \left( \int_{T_Y} y \, f_{Y \mid X}(y \mid x) \, \dy \right) f_X(x) \, \dx \\
 &= \int_{T_X} r(x) \int_{T_Y} y \, \left( \frac{ f_{XY}(x, y) }{ f_X(x) } \right) \dy \, f_X(x) \, \dx \\
 &= \int_{T_X} \int_{T_Y} r(x) \, y \, f_{XY}(x, y) \, \dy \, \dx \\
