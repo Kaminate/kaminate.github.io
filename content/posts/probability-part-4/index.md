@@ -52,7 +52,9 @@ $$
 f(x) = (1-x)a + xb
 $$
 
+{{<br>}}
 ![](lerp_a_b.png)
+{{<br>}}
 
 Here, $f(x)$ is an unnormalized density that defines the shape of the distribution we want to sample from, _not_ the integral we are trying to estimate using Monte Carlo.
 
