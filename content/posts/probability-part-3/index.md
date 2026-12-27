@@ -677,6 +677,17 @@ $$
 
 (note: the above assumes continuous $X$ and $Y$)
 
+Setting $r(X)=1$ gives the **Law of Total Expectation**
+
+{{<katex>}}
+$$
+\begin{aligned}
+\mathbb{E}_{f_X}\left[ \mathbb{E}[ Y \mid X ] \right] &= \mathbb{E}_{f_{XY}}\left[  Y \right]
+                                                    \\ &= \mathbb{E}_{f_Y}\left[  Y \right]
+\end{aligned}
+$$
+{{</katex>}}
+
 ## Homework
 
 ### Question 1

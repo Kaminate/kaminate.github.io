@@ -188,7 +188,17 @@ $$
 
 ## Importance Resampling (IR)
 
-**Importance Resampling** (IR), also known as **Sampling Importance Resampling** (SIR), is a method that can generate samples from a difficult distribution $p$. It does so by first sampling from an easier distribution $q$, then resampling those with probabilities proportional to their importance weights.
+**Importance Resampling** (IR), also known as **Sampling Importance Resampling** (SIR), is a method that can generate samples $\widetilde{X}^i$ from a difficult target distribution $p$ on domain $\Omega$. It does so by first sampling $X^i$ from an easier proposal distribution $q$, then resampling those with probabilities proportional to their importance weights.
+
+Given:
+- $p_0$: The **target function**. Easy to evaluate, hard to sample from, and possibly unnormalized.
+- $q_0$: The **proposal function**. Easy to evaluate, easy to sample from, and possibly unnormalized.
+- $Z_q = \int_\Omega q_0(x) \dx$: Constant used to normalize $q_0$.
+- $q = q_0 / Z_q$: The **proposal distribution** that each $X^i$ is drawn from.
+
+Never needed:
+- $Z_p = \int_\Omega p_0(x) \dx$: Constant used to normalize $p_0$.
+- $p = p_0 / Z_p$: The **target distribution** that each $\widetilde{X}^i$ approximately follows.
 
 {{<br>}}
 ![](IR_p_and_q.png)
@@ -215,9 +225,9 @@ $$
 $$
 {{</katex>}}
 
-where $w(X^i)$, the *importance weight*, is the same from the previous **importance sampling** section
+where $w(X^i)$, the *importance weight*, is like the one from the previous **importance sampling** section, but with $p_0$ instead of $p$ 
 $$
-w(X^i) = \dfrac{p(X^i)}{q(X^i)}.
+w(X^i) = \dfrac{p_0(X^i)}{q(X^i)}.
 $$
 
 
@@ -226,73 +236,59 @@ $$
 \Pr( \widetilde{X} = X^i ) = \frac{ w(X^i)}{\sum_{j=1}^M w(X^j) } = \tilde{w}(X^i)
 $$
 
-The probability that a single resampled sample $\widetilde{X}$ falls into the interval $A=[a,b]$ is:
+> **Note:** Any of these four choices 
+> $$
+> w=\frac{p}{q}, \frac{p_0}{q}, \frac{p}{q_0}, \text{ or } \frac{p_0}{q_0}
+> $$
+> gives the same $\tilde{w}$, since they only differ by a constant factor that cancels out.
+> They're all valid for Importance Resampling.
+> However, we will stick with $w = p_0 / q$, which we'll reuse later for Resampled Importance Sampling.
+
+The probability that a single resampled sample $\widetilde{X}$ falls into a region $A$ is:
 
 {{<katex>}}
 $$
 \begin{aligned}
 \Pr( \widetilde{X} \in A ) &= \sum_{i=1}^M \Pr( \widetilde{X} = X^i ) \,  1_{\lbrace X^i \in A \rbrace }
-\\[1.5em] &= \sum_{i=1}^M \widetilde{w}(X^i) \,  1_{\lbrace X^i \in A \rbrace }
-\\[1.5em] &= \sum_{i=1}^M \left(  \frac{w(X^i)}{\sum_{j=1}^M w( X^j)} \right) \,  1_{\lbrace X^i \in A \rbrace }
-\\[1.5em] &= \frac{ \sum_{i=1}^M w(X^i) \,  1_{\lbrace X^i \in A \rbrace } }
+\\[2em] &= \sum_{i=1}^M \tilde{w}(X^i) \,  1_{\lbrace X^i \in A \rbrace }
+\\[2em] &= \sum_{i=1}^M \left(  \frac{w(X^i)}{\sum_{j=1}^M w( X^j)} \right) \,  1_{\lbrace X^i \in A \rbrace }
+\\[2em] &= \frac{ \sum_{i=1}^M w(X^i) \,  1_{\lbrace X^i \in A \rbrace } }
                   { \sum_{j=1}^M w(X^j)}
-\\[1.5em] &= \frac{ \frac{1}{M} \sum_{i=1}^M w(X^i) \,  1_{\lbrace X^i \in A \rbrace } }
+\\[2em] &= \frac{ \frac{1}{M} \sum_{i=1}^M w(X^i) \,  1_{\lbrace X^i \in A \rbrace } }
                   { \frac{1}{M} \sum_{j=1}^M w( X^j) }
+
+\\\\ & \qquad\downarrow \footnotesize\text{due to LLN}
+
+\\[1em] &\xrightarrow[M \to \infty]{} \frac{ \mathbb{E}_q \left[w(X) \,  1_{\lbrace X \in A \rbrace }\right] }
+                                             { \mathbb{E}_q \left[w(X) \right] }
+
+\\[2em] &= \frac{ \mathbb{E}_q \left[w(X) \,  1_{\lbrace X \in A \rbrace }\right] }
+                                             { \mathbb{E}_q \left[ \frac{p_0(X)}{q(X)} \right] }
+
+\\[2em] &= \frac{ \mathbb{E}_q \left[w(X) \,  1_{\lbrace X \in A \rbrace }\right] }
+                                             { \int_\Omega \frac{ p_0(x)}{q(x)} \,  q(x) \dx}
+
+\\[2em] &= \frac{ \mathbb{E}_q \left[w(X) \,  1_{\lbrace X \in A \rbrace }\right] } { \int_\Omega  p_0(x)  \dx}
+\\[2em] &= \frac{ \mathbb{E}_q \left[w(X) \,  1_{\lbrace X \in A \rbrace }\right] } { Z_p }
+\\[2em] &= \frac{1}{Z_p} \, \mathbb{E}_q \left[w(X) \,  1_{\lbrace X \in A \rbrace }\right]
+\\[2em] &= \frac{1}{Z_p} \, \mathbb{E}_q \left[ \frac{p_0(X)}{q(X)} \,  1_{\lbrace X \in A \rbrace }\right] 
+\\[2em] &= \frac{1}{Z_p} \, \int_\Omega \left( \frac{p_0(x)}{q(x)} \,  1_{\lbrace x \in A \rbrace } \right) q(x) \dx
+\\[2em] &= \frac{1}{Z_p} \, \int_\Omega p_0(x) \,  1_{\lbrace x \in A \rbrace } \dx
+\\[2em] &= \frac{1}{Z_p} \, \int_A p_0(x) \dx
+\\[2em] &= \int_A p(x) \dx
 \end{aligned}
 $$
 {{</katex>}}
 
-By the way, $1_{\lbrace X^i \in A \rbrace}$ is an _indicator variable_, it's defined as:
 
+**Note:** The _indicator variable_ $1_{\lbrace X^i \in A \rbrace}$ is defined as:
 {{<katex>}}
 $$
-1_{\{X^i \in A \}} =
+1_{\lbrace X^i \in A \rbrace} =
 \begin{cases}
 1, & \text{if } X^i \in A,\\
 0, & \text{otherwise}.
 \end{cases}
-$$
-{{</katex>}}
-
-
-Due to the **Law of Large Numbers**,
-
-{{<katex>}}
-$$
-\begin{aligned}
-\Pr( \widetilde{X} \in A ) &= \frac{ \frac{1}{M} \sum_{i=1}^M w(X^i) \,  1_{\lbrace X^i \in A \rbrace } }
-                                       { \frac{1}{M} \sum_{j=1}^M w( X^j) }
-\\[2em] &\xrightarrow[M \to \infty]{} \frac{ \mathbb{E}_q \left[w(X) \,  1_{\lbrace X \in A \rbrace }\right] }
-                                           { \mathbb{E}_q \left[w(X) \right] }.
-\end{aligned}
-$$
-{{</katex>}}
-
-As $M \to \infty$, the denominator converges to $1$
-
-{{<katex>}}
-$$
-\begin{aligned}
-\mathbb{E}_q \left[w(X) \right] &= \mathbb{E}_q \left[ \frac{ p(X) }{ q(X) } \right]
-\\ &= \int \frac{ p(x)}{q(x)} \,  q(x) \dx
-\\ &= \int p(x) \dx
-\\ &= 1.
-\end{aligned}
-$$
-{{</katex>}}
-
-Leaving just the numerator as $M \to \infty$, which converges to $\int_A p(x) \dx$.
-
-{{<katex>}}
-$$
-\begin{aligned}
-\Pr( \widetilde{X} \in A )
-&\xrightarrow[M \to \infty]{} \mathbb{E}_q \left[w(X) \,  1_{\lbrace X \in A \rbrace }\right]
-\\ &= \mathbb{E}_q \left[ \frac{p(X)}{q(X)} \,  1_{\lbrace X \in A \rbrace }\right] 
-\\ &= \int \frac{p(x)}{q(x)} \,  1_{\lbrace x \in A \rbrace } \, q(x) \dx
-\\ &= \int p(x) \,  1_{\lbrace x \in A \rbrace } \dx
-\\ &= \int_A p(x) \dx
-\end{aligned}
 $$
 {{</katex>}}
 
@@ -308,8 +304,8 @@ This graph from [Talbot (2005)](#sources), shows this convergence.
 
 
 IR pros:
-- IR can generate samples approximately proportional to complicated functions like $L\thinspace f_r \cos(\theta)$ just by evaluating the function and using a suitable proposal sampler $q$.
-- IR doesn't require the target function $p$ to be normalized.
+- IR can generate samples approximately distributed according to target functions that are hard to sample but easy to evaluate, like $p_0 = L\thinspace f_r \cos(\theta)$, using a suitable proposal distribution $q$.
+- IR doesn't require the target function $p_0$ to be normalized, so we never need to compute $Z_p$.
 
 A major con of IR is PDF _intractability_. 
 
@@ -319,25 +315,25 @@ Although $\widetilde{X}$ is approximately distributed according to $p$, its exac
 
 ![](IR_ex.png)
 
-Say we want to generate samples approximately distributed according to target distribution $p$ on the interval $A=[0,5]$, with density
+Say we want to generate samples approximately distributed according to target distribution $p$ on the interval $[0,5]$, with density
 
 {{<katex>}}
 $$
 \begin{aligned}
 p_0(x) &= | x(x-2)(x-4)(x-5) |.
-\\[1em]Z_p &=\int_A p_0(x) \dx
+\\[1em]Z_p &=\int_0^5 p_0(x) \dx
 \\[1em] p(x) &= \frac{ p_0(x) }{ Z_p }
 \end{aligned}
 $$
 {{</katex>}}
 
-Although $p(x)$ is easy to evaluate, it's nontrivial to sample from. So instead let's sample from a linear proposal distribution $q$, then resample using importance weights.
+Although $p_0(x)$ is easy to evaluate, it's nontrivial to sample from $p$. So instead let's sample from a linear proposal distribution $q$, then resample using importance weights. We never need to evaluate $Z_p$ or $p$.
 
 {{<katex>}}
 $$
 \begin{aligned}
 q_0(x) &= 12-2x,
-\\[1em] Z_q &= \int_A q_0(x) \dx 
+\\[1em] Z_q &= \int_0^5 q_0(x) \dx 
 \\[1em] q(x) &= \frac{q_0(x)}{Z_q}
 \\[1em]      &= \frac{12-2x}{35}
 \end{aligned}
@@ -396,10 +392,10 @@ We put this in the function `Sample_from_q` and use it to draw our proposal samp
 Next, we draw $\widetilde{X}$ by selecting $X^i$ with probability
 
 $$
-\Pr( \widetilde{X} = X^i ) = \frac{w(X^i)}{\sum_{j=1}^M w(X^j)}
+\Pr( \widetilde{X} = X^i ) = \tilde{w}(X^i) = \frac{w(X^i)}{\sum_{j=1}^M w(X^j)}
 $$
 
-This can be done by passing the $\dfrac{p_0(x)}{q_0(x)}$ as the weights to `std::discrete_distribution` instead of $\dfrac{p(x)}{q(x)}$, as the common factor $\dfrac{Z_q}{Z_p}$ cancels out during normalization.
+We pass the weights $w(X^i) = \dfrac{p_0(X^i) }{ q(X^i)}$ to `std::discrete_distribution`, which normalizes them into $\tilde{w}(X^i)$ for us.
 
 ```cpp
 #include <array>
@@ -414,9 +410,9 @@ float p_0( float x )
    return std::abs( x * ( x - 2 )* ( x - 4 )* ( x - 5 ) );
 }
 
-float q_0( float x )
+float q( float x )
 {
-   return 12 - 2 * x;
+   return ( 12 - 2 * x ) / 35;
 }
 
 float Sample_from_q()
@@ -430,17 +426,17 @@ int main()
    const int M{ 10 };
    const int N{ 10 };
    std::array< float, M > proposal_samples{}; // ~ q
-   std::array< float, M > importance_weights{};
+   std::array< float, M > importance_weights{}; // w = p_0 / q
    std::array< float, N > resampled_samples{}; // approximately ~ p
    
    for( int i{}; i < M; ++i )
    {
       const float X{ Sample_from_q() };
       proposal_samples[ i ] = X;
-      importance_weights[ i ] = p_0( X ) / q_0( X );
+      importance_weights[ i ] = p_0( X ) / q( X );
    }
 
-   std::discrete_distribution< int > normalized_importance(
+   std::discrete_distribution< int > normalized_importance( // w~
       importance_weights.begin(),
       importance_weights.end() );
 
@@ -477,29 +473,22 @@ I \approx \hat{I}_{MC} = \frac{1}{N}\sum_{i=1}^N \frac{ f( X^i ) }{p(X^i)}
 $$
 {{</katex>}}
 
-The **Resampled Importance Sampling** Monte Carlo estimator uses **SIR** to generate samples $\widetilde{X}$, and a correction weight $w^*$ that accounts for $p$ being unnormalized and only approximately sampled
+The **Resampled Importance Sampling** Monte Carlo estimator uses **SIR** to generate samples $\widetilde{X}$, and a correction weight $w^*$ that accounts for $p_0$ being unnormalized, and for $\widetilde{X}$ only being approximately distributed according to $p$
 
 {{<katex>}}
 $$
 \hat{I}_{RIS} = \frac{1}{N}\sum_{i=1}^N
 \frac
 { f( \widetilde{X}^i ) }
-{ p( \widetilde{X}^i ) }
+{ p_0( \widetilde{X}^i ) }
 \,
-w^*.
+w^*,
+\quad w^* = \frac{1}{M}\sum_{j=1}^M w( X^j ),
+\quad w(X^j) = \frac{p_0(X^j)}{q(X^j)}
 $$
 {{</katex>}}
 
-The correction weight $w^*$ is simply an average of all the IR importance weights of the proposal samples $X^i$
-
-{{<katex>}}
-$$
-\begin{aligned}
-w^* &= \frac{1}{M}\sum_{i=1}^M w( X^i ) \\
-    &= \frac{1}{M}\sum_{i=1}^M \frac{p(X^i)}{q(X^i)}
-\end{aligned}
-$$
-{{</katex>}}
+Unlike in IR, $q$ must be normalized in the importance weight.
 
 The basic RIS estimator is thus
 
@@ -507,9 +496,9 @@ The basic RIS estimator is thus
 $$
 \hat{I}_{RIS} =
 \frac{1}{N}\sum_{i=1}^N
-\frac { f( \widetilde{X}^i ) } { p( \widetilde{X}^i ) }
+\frac { f( \widetilde{X}^i ) } { p_0( \widetilde{X}^i ) }
 \cdot
-\frac{1}{M}\sum_{j=1}^M \frac{p(X^j)}{q(X^j)}
+\frac{1}{M}\sum_{j=1}^M \frac{p_0(X^j)}{q(X^j)}
 $$
 {{</katex>}}
 
@@ -538,7 +527,7 @@ $$
 \textcolor{chocolate}{\mathbf{X}} &= \textcolor{chocolate}{( X^1, \dots, X^M)}                        \\[1em]
 \textcolor{chocolate}{f_\mathbf{X}(x^1, \dots, x^M)} &= \textcolor{chocolate}{\prod_{j=1}^M q(x^j)  } \\[1em]
 \textcolor{seagreen}{r(\mathbf{X})} &= \textcolor{seagreen}{\frac{1}{M}\sum_{j=1}^M w(X^j)}            \\[1.5em]
-\textcolor{steelblue}{Y} &= \textcolor{steelblue}{\frac{1}{N}\sum_{i=1}^N \frac{f(\widetilde{X}^i)}{p(\widetilde{X}^i)} }
+\textcolor{steelblue}{Y} &= \textcolor{steelblue}{\frac{1}{N}\sum_{i=1}^N \frac{f(\widetilde{X}^i)}{p_0(\widetilde{X}^i)} }
 
 \\[1em]
 \Pr(\widetilde{X}  =  X^k  \mid   \mathbf{X} ) &= \tilde{w}(X^k) = \dfrac{w(X^k)}{  \sum_{j=1}^M w(X^j)} 
@@ -568,7 +557,7 @@ $$
       \textcolor{steelblue}
       {
          \frac{1}{N}\sum_{i=1}^N
-         \frac { f( \widetilde{X}^i ) } { p( \widetilde{X}^i ) }
+         \frac { f( \widetilde{X}^i ) } { p_0( \widetilde{X}^i ) }
       }
       \; \middle| \; \textcolor{chocolate}{\mathbf{X}}
    \right]
@@ -584,7 +573,7 @@ $$
    \frac{1}{N}\sum_{i=1}^N
    \mathbb{E}
    \left[ 
-      \frac { f( \widetilde{X}^i ) } { p( \widetilde{X}^i ) }
+      \frac { f( \widetilde{X}^i ) } { p_0( \widetilde{X}^i ) }
       \; \middle| \; \mathbf{X}
    \right]
    \cdot \, 
@@ -598,7 +587,7 @@ $$
    \frac{1}{N} \cdot N \cdot
    \mathbb{E}
    \left[ 
-      \frac { f( \widetilde{X} ) } { p( \widetilde{X} ) }
+      \frac { f( \widetilde{X} ) } { p_0( \widetilde{X} ) }
       \; \middle| \; \mathbf{X}
    \right]
    \cdot \, 
@@ -609,7 +598,7 @@ $$
 \left[
    \mathbb{E}
    \left[ 
-      \frac { f( \widetilde{X} ) } { p( \widetilde{X} ) }
+      \frac { f( \widetilde{X} ) } { p_0( \widetilde{X} ) }
       \; \middle| \; \mathbf{X}
    \right]
    \cdot \, 
@@ -623,7 +612,7 @@ $$
 \left[
    \sum_{k=1}^M
    \left( 
-      \frac{f(X^k)}{p(X^k)}
+      \frac{f(X^k)}{p_0(X^k)}
       \cdot
       \Pr(\widetilde{X} = X^k \mid \mathbf{X} )
    \right)
@@ -635,7 +624,7 @@ $$
 \left[
    \sum_{k=1}^M
    \left( 
-      \frac{f(X^k)}{p(X^k)}
+      \frac{f(X^k)}{p_0(X^k)}
       \cdot
       \frac{ w(X^k)}{  \sum_{j=1}^M w(X^j)}
    \right)
@@ -650,7 +639,7 @@ $$
    \frac{1}{M}
    \sum_{k=1}^M
    \left(
-      \frac{f(X^k)}{p(X^k)}
+      \frac{f(X^k)}{p_0(X^k)}
       \cdot
       w(X^k)
    \right)
@@ -661,7 +650,7 @@ $$
 \\[2em] &= \frac{1}{M} \sum_{k=1}^M
 \mathbb{E}_q
 \left[
-   \frac{f(X^k)}{p(X^k)}
+   \frac{f(X^k)}{p_0(X^k)}
    \cdot
    w(X^k)
 \right]
@@ -670,16 +659,16 @@ $$
 
 \\[2em] &= \mathbb{E}_{q}
 \left[
-   \frac{f(X)}{p(X)}
+   \frac{f(X)}{p_0(X)}
    \cdot
    w(X)
 \right]
 
 \\[2em] &= \mathbb{E}_{q}
 \left[
-   \frac{f(X)}{p(X)}
+   \frac{f(X)}{p_0(X)}
    \cdot
-   \frac{p(X)}{q(X)}
+   \frac{p_0(X)}{q(X)}
 \right]
 
 \\[2em] &= \mathbb{E}_{q} \left[ \frac{f(X)}{q(X)} \right]
@@ -690,6 +679,25 @@ $$
 $$
 {{</katex>}}
 
+### Variance of the RIS estimator
+
+If we define a Monte Carlo estimator with sample count $n$ and density $g$ as
+
+{{<katex>}}
+$$
+\hat{I}_g^{(n)} = \frac{1}{n} \sum_{i=1}^n \frac{f(X^i)}{g(X^i)}, \qquad X^i \iidsim g
+$$
+{{</katex>}}
+
+then the variance of the RIS estimator is
+
+{{<katex>}}
+$$
+\mathbb{V}\left[\hat{I}_{RIS}\right] =
+\mathbb{V}\left[\hat{I}_q^{(M)}\right] + \left(1-\frac{1}{M}\right)
+\mathbb{V}\left[\hat{I}_p^{(N)}\right]
+$$
+{{</katex>}}
 
 ## Sources
 
