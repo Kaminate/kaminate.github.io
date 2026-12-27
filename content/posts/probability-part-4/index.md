@@ -533,32 +533,45 @@ Starting with the identity
 $$
 \mathbb{E}_{f_{\mathbf{X}}}
    \left[
-   \textcolor{seagreen}{r(\textcolor{chocolate}{\mathbf{X}})} \,
+   \textcolor{seagreen}{r(\mathbf{X})} \,
    \mathbb{E}[ \textcolor{steelblue}{ Y } \mid \textcolor{chocolate}{ \mathbf{X} } ]
    \right]
-= \mathbb{E}_{f_{\mathbf{X}Y}}\left[ \textcolor{seagreen}{r(\textcolor{chocolate}{\mathbf{X}})} \, \textcolor{steelblue}{Y} \right]
+= \mathbb{E}_{f_{\mathbf{X}Y}}\left[ \textcolor{seagreen}{r(\mathbf{X})} \, \textcolor{steelblue}{Y} \right]
 $$
 {{</katex>}}
 
-We'll make the following substitutions:
+And requiring $p(x) > 0$ and $q(x) > 0$ wherever $f(x) \neq 0$, we'll make the following substitutions:
 
 {{<katex>}}
 $$
 \begin{aligned}
-\textcolor{chocolate}{\mathbf{X}} &= \textcolor{chocolate}{( X^1, \dots, X^M)} \\[1em]
-\textcolor{seagreen}{r(\textcolor{chocolate}{\mathbf{X}})} &= \textcolor{seagreen}{\frac{1}{M}\sum_{j=1}^M \frac{p(\textcolor{chocolate}{X^j})}{q(\textcolor{chocolate}{X^j})} } \\[1.5em]
+\textcolor{chocolate}{\mathbf{X}} &= \textcolor{chocolate}{( X^1, \dots, X^M)}                        \\[1em]
+\textcolor{chocolate}{f_\mathbf{X}(x^1, \dots, x^M)} &= \textcolor{chocolate}{\prod_{j=1}^M q(x^j)  } \\[1em]
+\textcolor{seagreen}{r(\mathbf{X})} &= \textcolor{seagreen}{\frac{1}{M}\sum_{j=1}^M w(X^j)}            \\[1.5em]
 \textcolor{steelblue}{Y} &= \textcolor{steelblue}{\frac{1}{N}\sum_{i=1}^N \frac{f(\widetilde{X}^i)}{p(\widetilde{X}^i)} }
+
+\\[1em]
+\Pr(\widetilde{X}  =  X^k  \mid   \mathbf{X} ) &= \tilde{w}(X^k) = \dfrac{w(X^k)}{  \sum_{j=1}^M w(X^j)} 
+
 \end{aligned}
 $$
 {{</katex>}}
 
-Plugging in the RIS estimator $\hat{I}_{RIS} = \textcolor{seagreen}{r(\textcolor{chocolate}{\mathbf{X}})} \textcolor{steelblue}{Y}$,
+Note that the fundamental property was defined for scalar $X$, but it works for vector $\mathbf{X}$ too.
+
+
+Plugging in the RIS estimator $\hat{I}_{RIS} $,
 
 {{<katex>}}
 $$
+\begin{aligned}
+
 \mathbb{E}_{f_{\mathbf{X}\widetilde{X}}}\left[ \hat{I}_{RIS} \right]
-=
-\mathbb{E}_{f_{\mathbf{X}}}
+
+&=
+\mathbb{E}_{f_{\mathbf{X}\widetilde{X}}}\left[ \textcolor{seagreen}{r(\mathbf{X})} \textcolor{steelblue}{Y} \right]
+\\[1em]&=
+\mathbb{E}_{ \textcolor{chocolate}{ f_{\mathbf{X}}}}
 \left[
    \mathbb{E}
    \left[ 
@@ -570,8 +583,120 @@ $$
       \; \middle| \; \textcolor{chocolate}{\mathbf{X}}
    \right]
    \cdot \, 
-   \textcolor{seagreen}{\frac{1}{M}\sum_{j=1}^M \frac{p(\textcolor{chocolate}{X^j})}{q(\textcolor{chocolate}{X^j})}}
+   \textcolor{seagreen}{\frac{1}{M}\sum_{j=1}^M w(X^j) }
 \right]
+
+
+\\\\ & \qquad\downarrow \footnotesize\text{due to linearity} \\
+
+\\&= \mathbb{E}_{ f_{\mathbf{X}}}
+\left[
+   \frac{1}{N}\sum_{i=1}^N
+   \mathbb{E}
+   \left[ 
+      \frac { f( \widetilde{X}^i ) } { p( \widetilde{X}^i ) }
+      \; \middle| \; \mathbf{X}
+   \right]
+   \cdot \, 
+   \frac{1}{M}\sum_{j=1}^M w(X^j) 
+\right]
+
+\\\\ & \qquad\downarrow \footnotesize\text{since they're IID}  \mid \mathbf{X} \\
+
+\\ &= \mathbb{E}_{f_{\mathbf{X}}}
+\left[
+   \frac{1}{N} \cdot N \cdot
+   \mathbb{E}
+   \left[ 
+      \frac { f( \widetilde{X} ) } { p( \widetilde{X} ) }
+      \; \middle| \; \mathbf{X}
+   \right]
+   \cdot \, 
+   \frac{1}{M}\sum_{j=1}^M w(X^j) 
+\right]
+
+\\[2em] &= \mathbb{E}_{f_{\mathbf{X}}}
+\left[
+   \mathbb{E}
+   \left[ 
+      \frac { f( \widetilde{X} ) } { p( \widetilde{X} ) }
+      \; \middle| \; \mathbf{X}
+   \right]
+   \cdot \, 
+   \frac{1}{M}\sum_{j=1}^M w(X^j) 
+\right]
+
+
+\\\\ & \qquad\downarrow \footnotesize\text{by discrete LOTUS} \\
+
+\\&= \mathbb{E}_{f_{\mathbf{X}}}
+\left[
+   \sum_{k=1}^M
+   \left( 
+      \frac{f(X^k)}{p(X^k)}
+      \cdot
+      \Pr(\widetilde{X} = X^k \mid \mathbf{X} )
+   \right)
+   \cdot \, 
+   \frac{1}{M}\sum_{j=1}^M w(X^j) 
+\right]
+
+\\[2em] &= \mathbb{E}_{f_{\mathbf{X}}}
+\left[
+   \sum_{k=1}^M
+   \left( 
+      \frac{f(X^k)}{p(X^k)}
+      \cdot
+      \frac{ w(X^k)}{  \sum_{j=1}^M w(X^j)}
+   \right)
+   \cdot \, 
+   \frac{1}{M}\sum_{j=1}^M w(X^j) 
+\right]
+
+\\\\ & \qquad\downarrow \footnotesize\text{cancelling } \textstyle\sum_{j=1}^M w(X^j)
+
+\\[2em] &= \mathbb{E}_{f_{\mathbf{X}}}
+\left[
+   \frac{1}{M}
+   \sum_{k=1}^M
+   \left(
+      \frac{f(X^k)}{p(X^k)}
+      \cdot
+      w(X^k)
+   \right)
+\right]
+
+\\\\ & \qquad\downarrow \footnotesize\text{due to linearity}
+
+\\[2em] &= \frac{1}{M} \sum_{k=1}^M
+\mathbb{E}_q
+\left[
+   \frac{f(X^k)}{p(X^k)}
+   \cdot
+   w(X^k)
+\right]
+
+\\\\ & \qquad\downarrow \footnotesize\text{since they're IID}
+
+\\[2em] &= \mathbb{E}_{q}
+\left[
+   \frac{f(X)}{p(X)}
+   \cdot
+   w(X)
+\right]
+
+\\[2em] &= \mathbb{E}_{q}
+\left[
+   \frac{f(X)}{p(X)}
+   \cdot
+   \frac{p(X)}{q(X)}
+\right]
+
+\\[2em] &= \mathbb{E}_{q} \left[ \frac{f(X)}{q(X)} \right]
+\\[2em] &= \int \frac{f(x)}{q(x)} q(x) \dx
+\\[2em] &= \int f(x) \dx
+
+\end{aligned}
 $$
 {{</katex>}}
 
