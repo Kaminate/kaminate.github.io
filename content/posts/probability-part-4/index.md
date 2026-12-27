@@ -186,16 +186,6 @@ E_p[ f(X) ] &= E_q \left[ f(X) \thinspace w(X) \right]
 $$
 {{</katex>}}
 
-<!--
-
-## Variance of Importance Sampling
-
-// ----------------------------------------
-//                   TODO 
-// ----------------------------------------
-
--->
-
 ## Importance Resampling (IR)
 
 **Importance Resampling** (IR), also known as **Sampling Importance Resampling** (SIR), is a method that can generate samples from a difficult distribution $p$. It does so by first sampling from an easier distribution $q$, then resampling those with probabilities proportional to their importance weights.
