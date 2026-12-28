@@ -496,11 +496,20 @@ The basic RIS estimator is thus
 
 {{<katex>}}
 $$
-\hat{I}_{RIS} =
-\frac{1}{N}\sum_{i=1}^N
-\frac { f( \widetilde{X}^i ) } { p_0( \widetilde{X}^i ) }
-\cdot
-\frac{1}{M}\sum_{j=1}^M \frac{p_0(X^j)}{q(X^j)}
+\begin{aligned}
+&\boxed
+{
+   \hat{I}_{RIS} =
+   \frac{1}{N}\sum_{i=1}^N
+   \frac { f( \widetilde{X}^i ) } { p_0( \widetilde{X}^i ) }
+   \cdot
+   \frac{1}{M}\sum_{j=1}^M \frac{p_0(X^j)}{q(X^j)}
+}
+\\\\ &\qquad\downarrow \footnotesize\text{as }N , M \to \infty
+\\[1em] &= \mathbb{E}_{p}\left[ \frac{f}{p_0} \right] \cdot \mathbb{E}_{q}\left[ \frac{p_0}{q} \right]
+\\[1em] &= \frac{I}{Z_p} \cdot Z_p
+\\[1em] &= I
+\end{aligned}
 $$
 {{</katex>}}
 
@@ -691,15 +700,26 @@ $$
 $$
 {{</katex>}}
 
-then the variance of the RIS estimator is
+then the variance of the RIS estimator is derived in Talbot (2005) as a combination of two variances
 
 {{<katex>}}
 $$
-\mathbb{V}\left[\hat{I}_{RIS}\right] =
+\begin{aligned}
+\mathbb{V}\left[\hat{I}_{RIS}\right] &=
 \mathbb{V}\left[\hat{I}_q^{(M)}\right] + \left(1-\frac{1}{M}\right)
 \mathbb{V}\left[\hat{I}_p^{(N)}\right]
+
+\\ &= \frac{1}{M}
+\mathbb{V}_q\left[ \frac{f(X)}{q(X)} \right] + \left(1-\frac{1}{M}\right) \frac{1}{N}
+\mathbb{V}_p\left[ \frac{f(X)}{p(X)} \right]
+\end{aligned}
 $$
 {{</katex>}}
+
+When there is only $M=1$ proposal, the variance is $\mathbb{V}\left[\hat{I}_q^{(M)}\right]$.
+
+As $M \rightarrow \infty$, the variance approaches $\mathbb{V}\left[\hat{I}_p^{(N)}\right]$.
+
 
 ## Sources
 
