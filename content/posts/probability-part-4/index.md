@@ -770,16 +770,44 @@ $$
 \mathbb{V}\left[\hat{I}_q^{(M)}\right] + \left(1-\frac{1}{M}\right)
 \mathbb{V}\left[\hat{I}_p^{(N)}\right]
 
-\\ &= \frac{1}{M}
-\mathbb{V}_q\left[ \frac{f(X)}{q(X)} \right] + \left(1-\frac{1}{M}\right) \frac{1}{N}
-\mathbb{V}_p\left[ \frac{f(X)}{p(X)} \right]
+\\ &= 
+\underbrace{\frac{1}{M}
+\mathbb{V}_q\left[ \frac{f(X)}{q(X)} \right]}_{\text{variance from proposals}} +
+
+\underbrace{
+\left(1-\frac{1}{M}\right) \frac{1}{N}
+
+\mathbb{V}_p\left[ \frac{f(X)}{p(X)} \right] }_{\text{variance from resampling}}
 \end{aligned}
 $$
 {{</katex>}}
 
-When there is only $M=1$ proposal, the variance is $\mathbb{V}\left[\hat{I}_q^{(M)}\right]$.
+The proposal count $M$ is like a slider between the two variances.
 
-As $M \rightarrow \infty$, the variance approaches $\mathbb{V}\left[\hat{I}_p^{(N)}\right]$.
+- If $M=1$, we get purely proposal variance $\mathbb{V}\left[\hat{I}_q^{(1)}\right]$.
+
+- As $M \rightarrow \infty$, it approaches the resampling variance $\mathbb{V}\left[\hat{I}_p^{(N)}\right]$.
+
+Is RIS worth it? Without it, we'd do regular Monte Carlo with $q$, since $p$ is too hard to sample from. That has a variance of
+
+{{<katex>}}
+$$
+\mathbb{V}\left[\hat{I}_q^{(N)}\right] = \frac{1}{N} \mathbb{V}_q\left[\frac{f(X)}{q(X)}\right]
+$$
+{{</katex>}}
+
+However, as $M \to \infty$, the variance of RIS approaches $\mathbb{V}\left[\hat{I}_p^{(N)}\right]$. So with enough proposals, RIS is better when
+
+{{<katex>}}
+$$
+\underbrace{ \mathbb{V}\left[\hat{I}_p^{(N)}\right] }_{\text{RIS}}
+<
+\underbrace{ \mathbb{V}\left[\hat{I}_q^{(N)}\right] }_{\text{without RIS}}
+$$
+{{</katex>}}
+
+which happens when $p$ is shaped more like $f$ than $q$ is.
+Also, $p_0$ has to be *much* cheaper to evaluate than $f$, since we evaluate it $M$ times. Otherwise, we could've spent that time on more regular samples instead.
 
 
 ## Sources
