@@ -14,6 +14,7 @@ $$
 \gdef\dm{\thinspace \mathrm{d}m}
 \gdef\dr{\thinspace \mathrm{d}r}
 \gdef\dt{\thinspace \mathrm{d}t}
+\gdef\dw{\thinspace \mathrm{d}\omega}
 \gdef\iidsim{\overset{\mathrm{iid}}{\sim}}
 $$
 
@@ -21,6 +22,7 @@ $\gdef\dx{\thinspace \mathrm{d}x}$
 $\gdef\dm{\thinspace \mathrm{d}m}$
 $\gdef\dr{\thinspace \mathrm{d}r}$
 $\gdef\dt{\thinspace \mathrm{d}t}$
+$\gdef\dw{\thinspace \mathrm{d}\omega}$
 $\gdef\iidsim{\overset{\mathrm{iid}}{\sim}}$
 
 ## Intro
@@ -512,6 +514,65 @@ $$
 \end{aligned}
 $$
 {{</katex>}}
+
+### RIS Example: Environment Map + Shadows
+For example, say we want to estimate the direct lighting at a point from an environment map, with shadows.
+
+{{<katex>}}
+$$
+I = \int f(\omega) \dw, \qquad f(\omega) = L(\omega) \, f_r(\omega) \cos(\theta) \, V(\omega)
+$$
+{{</katex>}}
+
+where
+- $L(\omega)$ is a texture lookup into the environment map from direction $\omega$.
+
+- $V(\omega)$ is an expensive visibility check that shoots a shadow ray in direction $\omega$
+
+{{<katex>}}
+$$
+V(\omega) =
+\begin{cases}
+1, & \text{the raytrace succeeds / is unoccluded } \\
+0, & \text{otherwise}.
+\end{cases}
+$$
+{{</katex>}}
+
+There are many ways we could chop up $f$ into $p_0$, but here we'll pick it to be most of $f$ but without $V$.
+
+$$
+p_0(\omega) = L(\omega) \thinspace f_r(\omega) \thinspace \cos(\theta)
+$$
+
+
+Having $p_0$ be mostly shaped like $f$ should reduce variance,
+as the resampled samples $\widetilde{X}^i$ favor important directions,
+such as bright samples with large values of $L$.
+We also want $p_0$ to be cheap to evaluate, which is why we leave out the expensive $V$.
+
+To generate proposal samples $X^j \sim q$, let's just pick a uniform random direction on the hemisphere.
+
+$$
+q(\omega) = \dfrac{1}{2\pi}
+$$
+
+Since $f / p_0 = V$, the RIS estimator becomes
+
+{{<katex>}}
+$$
+\hat{I}_{RIS} =
+\underbrace{
+\frac{1}{N}\sum_{i=1}^N V( \widetilde{X}^i )
+}_{\text{average visibility}}
+\cdot
+\underbrace{
+\frac{1}{M}\sum_{j=1}^M \frac{p_0(X^j)}{q(X^j)}
+}_{\text{light without shadows}}
+$$
+{{</katex>}}
+
+So although we do $M$ environment texture fetches, we only trace $N$ shadow rays.
 
 ### Proof of unbiasedness:
 
