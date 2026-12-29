@@ -477,7 +477,9 @@ I \approx \hat{I}_{MC} = \frac{1}{N}\sum_{i=1}^N \frac{ f( X^i ) }{p(X^i)}
 $$
 {{</katex>}}
 
-The **Resampled Importance Sampling** Monte Carlo estimator uses **SIR** to generate samples $\widetilde{X}$, and a correction weight $w^*$ that accounts for $p_0$ being unnormalized, and for $\widetilde{X}$ only being approximately distributed according to $p$
+The **Resampled Importance Sampling** Monte Carlo estimator starts by generating $M$ "bad" samples $X$ from $q$,
+but then uses **SIR** to turn those into $N$ "good" samples $\widetilde{X}$ approximately distributed according to $p$.
+A correction weight $w^*$ accounts for $p_0$ being unnormalized, and for $\widetilde{X}$ only approximately following $p$.
 
 {{<katex>}}
 $$
